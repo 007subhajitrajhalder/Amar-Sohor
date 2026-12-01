@@ -219,7 +219,7 @@ function AgencyDashboardPage() {
                   isDarkMode ? "text-white/60" : "text-slate-600"
                 }`}
               >
-                Overview of complaints and municipal facilities under your jurisdiction.
+                Overview of complaints and facilities under your jurisdiction.
               </p>
             </div>
           </div>

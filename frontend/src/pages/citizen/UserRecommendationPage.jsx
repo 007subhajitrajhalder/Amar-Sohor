@@ -377,7 +377,6 @@ function UserRecommendationPage() {
               <span className="text-xl font-bold tracking-wide">
                 Amar <span className="text-lime-300">Sohor</span>
               </span>
-              <p className="text-[10px] tracking-wider text-white/50 uppercase">Civic Intelligence</p>
             </div>
           </Link>
 

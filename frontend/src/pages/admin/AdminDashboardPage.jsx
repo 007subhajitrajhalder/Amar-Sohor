@@ -164,7 +164,7 @@ function AdminDashboardPage() {
       >
         <div className="admin-dashboard-reveal" style={{ "--dashboard-delay": "80ms" }}>
           <h1 className="mt-2 text-3xl font-bold tracking-tight text-white">
-            Municipal Admin Dashboard
+            Admin Dashboard
           </h1>
           <p className="mt-1 text-sm text-white/60">
             Real-time urban operations, grievance resolution rates, and infrastructure suggestions.
@@ -224,7 +224,7 @@ function AdminDashboardPage() {
             <p className="mt-2 text-xs font-medium text-emerald-300">
               {stats.users?.citizens ?? 0} citizens &bull; {stats.users?.officers ?? 0} officers
             </p>
-            <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-cyan-200/80">
+            <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-cyan-200">
               <Activity size={14} aria-hidden="true" />
               {stats.users?.admins ?? 0} administrator accounts
             </div>
@@ -247,7 +247,7 @@ function AdminDashboardPage() {
             <p className="mt-2 text-xs font-medium text-emerald-300">
               Assigned across {stats.agencies?.total ?? 0} municipal agencies
             </p>
-            <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-emerald-200/80">
+            <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-emerald-200">
               <Activity size={14} aria-hidden="true" />
               Active field response roster
             </div>
@@ -270,7 +270,7 @@ function AdminDashboardPage() {
             <p className="mt-2 text-xs font-medium text-amber-200">
               Managing {stats.agencies?.facilities ?? 0} civic public facilities
             </p>
-            <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-amber-200/80">
+            <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-amber-200">
               <Activity size={14} aria-hidden="true" />
               City-wide coverage
             </div>

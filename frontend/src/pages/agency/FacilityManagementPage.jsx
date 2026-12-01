@@ -256,7 +256,7 @@ function FacilityManagementPage() {
               <Building2 size={16} className="text-cyan-400" />
             </div>
             <p className="mt-2 text-2xl font-bold">{totalCount}</p>
-            <p className="text-[11px] opacity-50 mt-0.5">Municipal infrastructure inventory</p>
+            <p className="text-[11px] opacity-50 mt-0.5">Infrastructure inventory</p>
           </div>
 
           <div

@@ -375,7 +375,7 @@ function FacilityEditor({ facilityId }) {
               </p>
               <h1 className="text-2xl font-bold tracking-tight">Edit Facility Details</h1>
               <p className="text-xs opacity-60">
-                Update municipal infrastructure attributes, coordinates, image, and operational state.
+                Update infrastructure information, coordinates, image, and operational state.
               </p>
             </div>
           </div>

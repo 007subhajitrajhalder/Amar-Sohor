@@ -130,7 +130,7 @@ function AgencyManagementPage() {
                 <Users size={18} className="text-cyan-300" aria-hidden="true" />
               </div>
               <p className="mt-3 text-3xl font-bold">{totalMembers}</p>
-              <p className="mt-1 text-xs text-white/50">Across all service agencies</p>
+              <p className="mt-1 text-xs text-cyan-100">Across all service agencies</p>
             </div>
 
             <div className="admin-glass-card admin-agency-glass-card rounded-2xl border border-white/20 p-5 text-white">
@@ -208,7 +208,7 @@ function AgencyManagementPage() {
 
                       <div>
                         <h2 className="mt-1 text-xl font-bold tracking-tight">{agency.name}</h2>
-                        <p className="mt-1 text-sm text-cyan-200/80 font-medium">{agency.department}</p>
+                        <p className="mt-1 text-sm text-cyan-200 font-medium">{agency.department}</p>
                       </div>
                     </div>
                     <span className="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-emerald-200/20 bg-emerald-300/10 px-2.5 py-1 text-xs font-semibold text-emerald-200">

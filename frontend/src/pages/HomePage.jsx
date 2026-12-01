@@ -782,7 +782,7 @@ function HomePage() {
                     </h3>
 
                     <p className="mt-2.5 text-sm leading-relaxed text-white/65 md:text-base">
-                      Recommend new spots for <strong className="text-lime-300 font-semibold">dustbins</strong>, <strong className="text-lime-300 font-semibold">water dispensers</strong>, <strong className="text-lime-300 font-semibold">public toilets</strong>, or <strong className="text-lime-300 font-semibold">parking spaces</strong>. Provide your location and upload a photo to notify municipal authorities.
+                      Recommend new spots for <strong className="text-lime-300 font-semibold">dustbins</strong>, <strong className="text-lime-300 font-semibold">water dispensers</strong>, <strong className="text-lime-300 font-semibold">public toilets</strong>, or <strong className="text-lime-300 font-semibold">parking spaces</strong>. Provide your location and upload a photo to notify government authorities.
                     </p>
 
                     {/* Facility type tags */}

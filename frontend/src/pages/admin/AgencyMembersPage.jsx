@@ -216,7 +216,7 @@ function AgencyMembersPage() {
           <div className="admin-glass-card w-full max-w-sm rounded-2xl border border-white/20 px-6 py-4 text-white shadow-xl md:min-w-[18rem]">
             <p className="text-xs uppercase tracking-wider text-white/50">Jurisdiction Agency</p>
             <h2 className="mt-1 text-lg font-bold">{selectedAgency.agency_name}</h2>
-            <p className="mt-0.5 text-xs font-medium text-cyan-300">{selectedAgency.department_type}</p>
+            <p className="mt-0.5 text-xs font-medium text-cyan-100">{selectedAgency.department_type}</p>
           </div>
         </div>
 
@@ -246,7 +246,7 @@ function AgencyMembersPage() {
               <ClipboardList size={18} className="text-amber-300" aria-hidden="true" />
             </div>
             <p className="mt-3 text-3xl font-bold text-amber-300">{totalAllottedReports}</p>
-            <p className="mt-1 text-xs text-amber-200/70">Assigned investigations</p>
+            <p className="mt-1 text-xs text-amber-200">Assigned investigations</p>
           </div>
 
           <div className="admin-glass-card rounded-2xl border border-white/20 p-5 text-white">

@@ -41,7 +41,7 @@ function FacilityDetailsPage() {
   const facility = resource.data ? facilityView(resource.data) : null;
   const name = facility?.name, address = facility?.address, category = facility?.categoryLabel;
   const reviews = (ratings.data || []).map(item => ({ ...item, date: displayDate(item.date) }));
-  const rating = reviews.length ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1) : "Not rated";
+  const rating = reviews.length ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1) : "No";
   const currentUser = getStoredUser();
   const existingUserReview = reviews.find(
     item => currentUser?.user_id !== undefined && String(item.user_id) === String(currentUser.user_id)

@@ -58,35 +58,36 @@ function MapViewPage() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const selectedCategory = searchParams.get("category") || "all";
-  const urlLocation = searchParams.get("location") || "";
+  const appliedCategory = searchParams.get("category") || "all";
+  const appliedLocation = searchParams.get("location") || "";
   const urlLat = searchParams.get("lat");
   const urlLng = searchParams.get("lng");
 
-  const [location, setLocation] = useState(urlLocation);
-  const [coords, setCoords] = useState(() => {
+  const appliedCoords = useMemo(() => {
     if (urlLat && urlLng && !isNaN(parseFloat(urlLat)) && !isNaN(parseFloat(urlLng))) {
       return { lat: parseFloat(urlLat), lng: parseFloat(urlLng) };
     }
-    return parseCoords(urlLocation);
-  });
+    return parseCoords(appliedLocation);
+  }, [urlLat, urlLng, appliedLocation]);
+
+  // Draft inputs only update local form state until the user clicks Search
+  const [draftCategory, setDraftCategory] = useState(appliedCategory);
+  const [draftLocation, setDraftLocation] = useState(appliedLocation);
+  const [draftCoords, setDraftCoords] = useState(appliedCoords);
+  const [searchNotice, setSearchNotice] = useState("");
 
   const [suggestions, setSuggestions] = useState([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [isLoadingSuggestions, setIsLoadingSuggestions] = useState(false);
   const searchBoxRef = useRef(null);
 
-  // Sync state if URL search parameters change externally
+  // Sync draft state if URL search parameters change externally (e.g. navigation from HomePage)
   useEffect(() => {
-    if (urlLocation !== location) {
-      setLocation(urlLocation);
-    }
-    if (urlLat && urlLng && !isNaN(parseFloat(urlLat)) && !isNaN(parseFloat(urlLng))) {
-      setCoords({ lat: parseFloat(urlLat), lng: parseFloat(urlLng) });
-    } else {
-      setCoords(parseCoords(urlLocation));
-    }
-  }, [urlLocation, urlLat, urlLng]);
+    setDraftCategory(appliedCategory);
+    setDraftLocation(appliedLocation);
+    setDraftCoords(appliedCoords);
+    setSearchNotice("");
+  }, [appliedCategory, appliedLocation, appliedCoords]);
 
   // Click outside listener for suggestions dropdown
   useEffect(() => {
@@ -99,14 +100,14 @@ function MapViewPage() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Fetch suggestions when typing or opening dropdown
+  // Fetch autocomplete suggestions when typing or opening dropdown
   useEffect(() => {
     if (!showSuggestions) return;
     let active = true;
     const timer = setTimeout(async () => {
       try {
         setIsLoadingSuggestions(true);
-        const data = await suggestLocationsApi(location);
+        const data = await suggestLocationsApi(draftLocation);
         if (active) setSuggestions(data || []);
       } catch (err) {
         if (active) console.error("Failed to load suggestions:", err);
@@ -118,22 +119,22 @@ function MapViewPage() {
       active = false;
       clearTimeout(timer);
     };
-  }, [location, showSuggestions]);
+  }, [draftLocation, showSuggestions]);
 
-  // Construct API endpoint: Haversine SQL query triggered when coords are present
+  // Construct API endpoint from applied search state only (triggered after clicking Search)
   const apiPath = useMemo(() => {
     const params = new URLSearchParams();
-    if (selectedCategory && selectedCategory !== "all") {
-      params.set("category", selectedCategory);
+    if (appliedCategory && appliedCategory !== "all") {
+      params.set("category", appliedCategory);
     }
-    if (coords && coords.lat != null && coords.lng != null) {
-      params.set("latitude", coords.lat);
-      params.set("longitude", coords.lng);
+    if (appliedCoords && appliedCoords.lat != null && appliedCoords.lng != null) {
+      params.set("latitude", appliedCoords.lat);
+      params.set("longitude", appliedCoords.lng);
       params.set("radius_km", "1.0");
     }
     const qs = params.toString();
     return "/facilities" + (qs ? "?" + qs : "");
-  }, [selectedCategory, coords]);
+  }, [appliedCategory, appliedCoords]);
 
   const resource = useApi(apiPath);
   const facilityList = (resource.data || []).map(facilityView);
@@ -147,42 +148,29 @@ function MapViewPage() {
   };
 
   const currentCategoryLabel =
-    categoryLabel[selectedCategory] || "Facilities";
+    categoryLabel[appliedCategory] || "Facilities";
 
-  const mapQuery = coords
-    ? `${coords.lat},${coords.lng}`
-    : selectedCategory === "all"
+  const mapQuery = appliedCoords
+    ? `${appliedCoords.lat},${appliedCoords.lng}`
+    : appliedCategory === "all"
     ? "public facilities Kolkata India"
     : `${currentCategoryLabel} Kolkata India`;
 
-  // CATEGORY DROPDOWN
+  // CATEGORY DROPDOWN (updates draft only; Search button commits)
   const handleCategoryChange = (event) => {
-    const newCategory = event.target.value;
-    const nextParams = {};
-    if (newCategory !== "all") nextParams.category = newCategory;
-    if (location) nextParams.location = location;
-    if (coords) {
-      nextParams.lat = String(coords.lat);
-      nextParams.lng = String(coords.lng);
-    }
-    setSearchParams(nextParams);
+    setDraftCategory(event.target.value);
+    setSearchNotice("");
   };
 
-  // SELECT SUGGESTION
+  // SELECT SUGGESTION (updates draft only; Search button commits)
   const handleSelectSuggestion = (suggestion) => {
-    const newCoords = { lat: suggestion.latitude, lng: suggestion.longitude };
-    setLocation(suggestion.label);
-    setCoords(newCoords);
+    setDraftLocation(suggestion.label);
+    setDraftCoords({ lat: suggestion.latitude, lng: suggestion.longitude });
     setShowSuggestions(false);
-    const nextParams = {};
-    if (selectedCategory !== "all") nextParams.category = selectedCategory;
-    nextParams.location = suggestion.label;
-    nextParams.lat = String(suggestion.latitude);
-    nextParams.lng = String(suggestion.longitude);
-    setSearchParams(nextParams);
+    setSearchNotice("");
   };
 
-  // CURRENT LOCATION
+  // CURRENT LOCATION (updates draft only; Search button commits)
   const handleCurrentLocation = () => {
     if (!navigator.geolocation) {
       alert("Geolocation is not supported by your browser.");
@@ -195,15 +183,10 @@ function MapViewPage() {
         const longitude = Number(position.coords.longitude.toFixed(5));
         const locStr = `${latitude}, ${longitude}`;
 
-        setLocation(locStr);
-        setCoords({ lat: latitude, lng: longitude });
+        setDraftLocation(locStr);
+        setDraftCoords({ lat: latitude, lng: longitude });
         setShowSuggestions(false);
-        const nextParams = {};
-        if (selectedCategory !== "all") nextParams.category = selectedCategory;
-        nextParams.location = locStr;
-        nextParams.lat = String(latitude);
-        nextParams.lng = String(longitude);
-        setSearchParams(nextParams);
+        setSearchNotice("");
       },
       () => {
         alert("Unable to access your current location.");
@@ -211,25 +194,28 @@ function MapViewPage() {
     );
   };
 
-  // SEARCH SUBMIT
+  // SEARCH SUBMIT (commits draft category + location to URL params to load facilities)
   const handleSearchSubmit = async (e) => {
     if (e) e.preventDefault();
     setShowSuggestions(false);
-    const trimmed = location.trim();
+    setSearchNotice("");
+    const trimmed = draftLocation.trim();
+    const nextParams = {};
+    if (draftCategory && draftCategory !== "all") {
+      nextParams.category = draftCategory;
+    }
+
     if (!trimmed) {
-      setCoords(null);
-      setSearchParams(selectedCategory !== "all" ? { category: selectedCategory } : {});
+      setDraftCoords(null);
+      setSearchParams(nextParams);
       return;
     }
 
-    const parsed = parseCoords(trimmed);
-    if (parsed) {
-      setCoords(parsed);
-      const nextParams = {};
-      if (selectedCategory !== "all") nextParams.category = selectedCategory;
+    const resolvedCoords = draftCoords || parseCoords(trimmed);
+    if (resolvedCoords) {
       nextParams.location = trimmed;
-      nextParams.lat = String(parsed.lat);
-      nextParams.lng = String(parsed.lng);
+      nextParams.lat = String(resolvedCoords.lat);
+      nextParams.lng = String(resolvedCoords.lng);
       setSearchParams(nextParams);
       return;
     }
@@ -237,17 +223,35 @@ function MapViewPage() {
     try {
       const fetched = await suggestLocationsApi(trimmed);
       const match = fetched.find(s => s.label.toLowerCase() === trimmed.toLowerCase()) || fetched[0];
-      if (match) handleSelectSuggestion(match);
+      if (match) {
+        setDraftLocation(match.label);
+        setDraftCoords({ lat: match.latitude, lng: match.longitude });
+        nextParams.location = match.label;
+        nextParams.lat = String(match.latitude);
+        nextParams.lng = String(match.longitude);
+        setSearchParams(nextParams);
+      } else {
+        setSearchNotice(`No matching location found for "${trimmed}". Please pick a suggestion or clear location.`);
+      }
     } catch (err) {
       console.error(err);
+      setSearchNotice("Could not resolve location. Please try selecting from suggestions.");
     }
   };
 
-  // CLEAR LOCATION
+  // CLEAR INPUT TEXT ONLY (draft)
+  const handleClearInput = () => {
+    setDraftLocation("");
+    setDraftCoords(null);
+    setSearchNotice("");
+  };
+
+  // CLEAR APPLIED LOCATION & VIEW ALL FACILITIES
   const handleClearLocation = () => {
-    setLocation("");
-    setCoords(null);
-    setSearchParams(selectedCategory !== "all" ? { category: selectedCategory } : {});
+    setDraftLocation("");
+    setDraftCoords(null);
+    setSearchNotice("");
+    setSearchParams(appliedCategory !== "all" ? { category: appliedCategory } : {});
   };
 
   // REPORT ISSUE
@@ -339,7 +343,7 @@ function MapViewPage() {
 
             <div className="max-w-4xl">
               <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-lime-300/20 bg-lime-300/[0.08] px-3.5 py-1.5 backdrop-blur-md">
-                {facilityIcon(selectedCategory, {
+                {facilityIcon(appliedCategory, {
                   size: 14,
                   className: "text-lime-300",
                 })}
@@ -359,7 +363,7 @@ function MapViewPage() {
               </h2>
 
               <p className="mt-3 max-w-2xl text-xs sm:text-sm leading-relaxed text-white/50">
-                {coords
+                {appliedCoords
                   ? "Locate registered public facilities around your current location. Showing nearest facilities within 1 km, arranged in order of proximity."
                   : "Locate registered public facilities around Kolkata. Enter or choose your location to view facilities within 1 km, or explore all available facilities below."}
               </p>
@@ -384,11 +388,14 @@ function MapViewPage() {
 
                     <input
                       type="text"
-                      value={location}
+                      value={draftLocation}
                       onFocus={() => setShowSuggestions(true)}
                       onChange={(e) => {
-                        setLocation(e.target.value);
+                        const val = e.target.value;
+                        setDraftLocation(val);
+                        setDraftCoords(parseCoords(val));
                         setShowSuggestions(true);
+                        setSearchNotice("");
                       }}
                       onKeyDown={(e) => {
                         if (e.key === "Escape") setShowSuggestions(false);
@@ -398,10 +405,10 @@ function MapViewPage() {
                     />
                   </div>
 
-                  {location && (
+                  {draftLocation && (
                     <button
                       type="button"
-                      onClick={handleClearLocation}
+                      onClick={handleClearInput}
                       className="text-xs text-white/40 hover:text-white"
                       title="Clear location"
                     >
@@ -442,7 +449,7 @@ function MapViewPage() {
                         ))
                       ) : (
                         <div className="p-3 text-center text-xs text-white/40">
-                          No locations found matching &quot;{location}&quot;
+                          No locations found matching &quot;{draftLocation}&quot;
                         </div>
                       )}
                     </div>
@@ -465,7 +472,7 @@ function MapViewPage() {
                   <div className="relative">
                     <select
                       id="facility-category"
-                      value={selectedCategory}
+                      value={draftCategory}
                       onChange={handleCategoryChange}
                       className="w-full appearance-none rounded-xl border border-lime-300/20 bg-[#07101f]/60 text-white px-3.5 py-2.5 pr-9 min-h-[52px] text-xs sm:text-sm font-medium outline-none backdrop-blur-sm transition duration-300 hover:border-lime-300/40 focus:border-lime-300/50"
                     >
@@ -493,6 +500,11 @@ function MapViewPage() {
                   Search
                 </button>
               </form>
+              {searchNotice && (
+                <p className="mt-2 px-2 text-xs text-amber-300">
+                  {searchNotice}
+                </p>
+              )}
             </div>
           </div>
         </section>
@@ -514,13 +526,13 @@ function MapViewPage() {
                 <h2 className="mt-1.5 text-xl font-bold md:text-2xl">
                   {currentCategoryLabel}{" "}
                   <span className="text-white/45">
-                    {coords ? "near your location" : "near Kolkata"}
+                    {appliedCoords ? "near your location" : "near Kolkata"}
                   </span>
                 </h2>
 
                 <p className="mt-1 text-xs text-white/40">
-                  {coords
-                    ? `Centered on ${location || "selected location"} within 1 km radius.`
+                  {appliedCoords
+                    ? `Centered on ${appliedLocation || "selected location"} within 1 km radius.`
                     : `Explore nearby ${currentCategoryLabel.toLowerCase()} locations across Kolkata.`}
                 </p>
               </div>
@@ -535,8 +547,8 @@ function MapViewPage() {
                 <iframe
                   title={`${currentCategoryLabel} locations in Kolkata`}
                   src={
-                    coords
-                      ? `https://www.google.com/maps?q=${coords.lat},${coords.lng}&z=15&output=embed`
+                    appliedCoords
+                      ? `https://www.google.com/maps?q=${appliedCoords.lat},${appliedCoords.lng}&z=15&output=embed`
                       : `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`
                   }
                   className="h-full w-full border-0"
@@ -550,7 +562,7 @@ function MapViewPage() {
                   <div className="flex items-center gap-2.5">
 
                     <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-lime-300 text-black">
-                      {facilityIcon(selectedCategory, {
+                      {facilityIcon(appliedCategory, {
                         size: 17,
                       })}
                     </div>
@@ -561,7 +573,7 @@ function MapViewPage() {
                       </p>
 
                       <p className="mt-0.5 text-[10px] text-white/40">
-                        {coords ? (location || "Within 1 km") : "Kolkata"}
+                        {appliedCoords ? (appliedLocation || "Within 1 km") : "Kolkata"}
                       </p>
                     </div>
 
@@ -586,22 +598,22 @@ function MapViewPage() {
 
               <div>
                 <p className="text-[11px] font-bold tracking-[3px] text-lime-300">
-                  {coords ? "NEAREST FACILITIES (WITHIN 1 KM)" : "ALL REGISTERED FACILITIES"}
+                  {appliedCoords ? "NEAREST FACILITIES (WITHIN 1 KM)" : "ALL REGISTERED FACILITIES"}
                 </p>
 
                 <h2 className="mt-1.5 text-xl font-bold md:text-2xl">
-                  {currentCategoryLabel} {coords ? "near you" : "in Kolkata"}
+                  {currentCategoryLabel} {appliedCoords ? "near you" : "in Kolkata"}
                 </h2>
 
                 <p className="mt-1 text-xs text-white/40">
-                  {coords
+                  {appliedCoords
                     ? `Showing ${facilityList.length} facilities within 1 km radius sorted by nearest distance.`
                     : "Showing all available facilities in the project. Enter your location to view nearest within 1 km."}
                 </p>
               </div>
 
               <div className="flex items-center gap-2">
-                {coords && (
+                {appliedCoords && (
                   <button
                     type="button"
                     onClick={handleClearLocation}

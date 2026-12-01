@@ -49,6 +49,7 @@ function App() {
     <Routes>
       {/* Public Routes */}
       <Route path="/" element={<HomePage />} />
+      <Route path="/map" element={<MapViewPage />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
@@ -58,10 +59,6 @@ function App() {
       <Route
         path="/citizen/dashboard"
         element={<AuthGate role="USER"><UserDashboardPage /></AuthGate>}
-      />
-      <Route
-        path="/map"
-        element={<AuthGate role="USER"><MapViewPage /></AuthGate>}
       />
       <Route
         path="/facilities/:facilityId"

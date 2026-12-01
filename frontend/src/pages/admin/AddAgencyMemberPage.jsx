@@ -204,7 +204,7 @@ function AddAgencyMemberPage() {
           </div>
 
           <p className="mt-5 text-sm font-bold uppercase tracking-widest text-cyan-200/70">
-            Municipal Admin Portal
+            Admin Portal
           </p>
           <h1 className="mt-2 text-3xl font-bold">Add New Agency Member</h1>
           <p className="mt-2 text-sm text-white/60">
@@ -332,7 +332,7 @@ function AddAgencyMemberPage() {
             {/* Government Agency */}
             <label>
               <span className="admin-field-label font-bold text-white text-sm">
-                Designated Municipal Agency <span className="text-rose-400">*</span>
+                Designated Government Agency <span className="text-rose-400">*</span>
               </span>
               <div className="relative mt-2">
                 <Building2

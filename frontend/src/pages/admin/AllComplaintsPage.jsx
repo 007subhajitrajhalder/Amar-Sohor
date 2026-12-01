@@ -317,7 +317,7 @@ function AllComplaintsPage() {
               <div className="rounded-xl border border-amber-300/30 bg-amber-400/15 p-2.5 text-amber-200">
                 <Clock3 size={20} aria-hidden="true" />
               </div>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-300/80">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-300">
                 Queue
               </span>
             </div>
@@ -332,7 +332,7 @@ function AllComplaintsPage() {
               <div className="rounded-xl border border-cyan-300/30 bg-cyan-400/15 p-2.5 text-cyan-200">
                 <Activity size={20} aria-hidden="true" />
               </div>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-cyan-300/80">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-cyan-100">
                 Active
               </span>
             </div>
@@ -347,7 +347,7 @@ function AllComplaintsPage() {
               <div className="rounded-xl border border-emerald-300/30 bg-emerald-400/15 p-2.5 text-emerald-200">
                 <CheckCircle2 size={20} aria-hidden="true" />
               </div>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-300/80">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
                 Resolved
               </span>
             </div>
@@ -359,10 +359,10 @@ function AllComplaintsPage() {
           {/* Card 5: Rejected */}
           <article className="admin-glass-card relative overflow-hidden rounded-2xl border border-white/20 p-5 text-white shadow-xl backdrop-blur-2xl">
             <div className="flex items-start justify-between">
-              <div className="rounded-xl border border-rose-300/30 bg-rose-500/15 p-2.5 text-rose-200">
+              <div className="rounded-xl border border-rose-300 bg-rose-500 p-2.5 text-rose-200">
                 <XCircle size={20} aria-hidden="true" />
               </div>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-rose-300/80">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-rose-300">
                 Rejected
               </span>
             </div>

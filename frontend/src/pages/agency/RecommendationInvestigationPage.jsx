@@ -843,7 +843,7 @@ function RecommendationInvestigationPage() {
                     <span>Facility Commissioned & Installed</span>
                   </div>
                   <p className="mt-1 leading-relaxed opacity-85">
-                    This proposal has been successfully converted into an active municipal facility on the public city map.
+                    This proposal has been successfully converted into an active facility on the public city map.
                   </p>
                 </div>
               )}
@@ -939,7 +939,7 @@ function RecommendationInvestigationPage() {
                 rows={3}
                 value={rejectionReason}
                 onChange={(e) => setRejectionReason(e.target.value)}
-                placeholder="E.g., Site obstructed by underground electrical cables; municipal right-of-way width insufficient."
+                placeholder="E.g., Site obstructed by underground electrical cables; right-of-way width insufficient."
                 className={`w-full rounded-xl border p-2.5 text-xs outline-none focus:ring-2 ${
                   isDark
                     ? "border-white/15 bg-white/10 text-white placeholder-white/40 focus:border-rose-400 focus:ring-rose-400/20"

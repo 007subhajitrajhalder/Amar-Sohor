@@ -404,7 +404,7 @@ function AssignedRecommendationsPage() {
                 isDarkMode ? "text-white/60" : "text-slate-600"
               }`}
             >
-              Review citizen facility proposals allocated to you by municipal administration, conduct on-site feasibility investigations, and sanction new civic installations.
+              Review citizen facility proposals allocated to you by administration, conduct on-site feasibility investigations, and sanction new civic installations.
             </p>
           </div>
         </div>
