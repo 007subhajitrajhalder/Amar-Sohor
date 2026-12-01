@@ -132,12 +132,12 @@ function formatStatus(status, assignedMember) {
 function getStatusStyle(assignedMember, status) {
   if (status === "REJECTED") {
     return {
-      badge: "border-rose-400/50 bg-rose-500/15 text-rose-200 hover:bg-rose-500/25",
+      badge: "border-rose-400 bg-rose-500 text-rose-200 hover:bg-rose-500",
       pulse: "bg-rose-400",
       icon: XCircle,
       tag: "Rejected • Click for Details",
       actionLabel: "View Details",
-      actionBg: "border-rose-300/30 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20"
+      actionBg: "border-rose-300 bg-rose-500 text-rose-200 hover:bg-rose-500"
     };
   }
 
@@ -478,7 +478,7 @@ function AllRecommendationsPage() {
               <CheckCircle2 size={15} />
               {installedCount} Installed
             </span>
-            <span className="inline-flex items-center gap-1.5 text-rose-300">
+            <span className="inline-flex items-center gap-1.5 text-rose-500">
               <XCircle size={15} />
               {rejectedCount} Rejected
             </span>
@@ -553,10 +553,10 @@ function AllRecommendationsPage() {
             className="admin-glass-card relative flex flex-col items-center justify-center text-center overflow-hidden rounded-2xl border border-white/30 p-6 shadow-xl shadow-cyan-950/25 ring-1 ring-inset ring-white/15 backdrop-blur-2xl"
           >
             <div className="flex flex-col items-center justify-center gap-2">
-              <div className="dashboard-icon-box rounded-xl border border-rose-300/30 bg-rose-500/15 p-3 text-rose-200">
+              <div className="dashboard-icon-box rounded-xl border border-rose-300 bg-rose-200 p-3 text-rose-500">
                 <XCircle size={22} aria-hidden="true" />
               </div>
-              <span className="rounded-full border border-rose-300/30 bg-rose-500/10 px-2.5 py-0.5 text-xs font-bold text-rose-200">
+              <span className="rounded-full border border-rose-300 bg-rose-500 px-2.5 py-0.5 text-xs font-bold text-rose-200">
                 Turned Down
               </span>
             </div>
@@ -660,7 +660,7 @@ function AllRecommendationsPage() {
                 onClick={() => setSelectedStatus("REJECTED")}
                 className={`whitespace-nowrap rounded-xl border px-3 py-2 text-xs font-semibold transition ${
                   selectedStatus === "REJECTED"
-                    ? "border-rose-300/60 bg-rose-500/20 text-rose-200"
+                    ? "border-rose-300 bg-rose-500 text-rose-200"
                     : "border-white/15 bg-white/5 text-white/60 hover:bg-white/10"
                 }`}
               >

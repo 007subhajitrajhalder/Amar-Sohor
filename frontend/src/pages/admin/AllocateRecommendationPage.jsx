@@ -273,7 +273,7 @@ function AllocateRecommendationPage() {
                     <p className="text-xs text-white/50">Proposed Location</p>
                     <p className="font-semibold text-white">{recommendation.location}</p>
                     {recLat !== undefined && recLng !== undefined && (
-                      <p className="mt-0.5 font-mono text-xs text-lime-300/80 flex items-center gap-1">
+                      <p className="mt-0.5 font-mono text-xs text-cyan-200 flex items-center gap-1">
                         <Compass size={12} />
                         Lat: {recLat}, Long: {recLng}
                       </p>
@@ -417,7 +417,7 @@ function AllocateRecommendationPage() {
                             </span>
                           )}
                           {isNearest && (
-                            <span className="rounded-full border border-lime-300/40 bg-lime-300/20 px-2 py-0.5 text-[10px] font-bold text-lime-300">
+                            <span className="rounded-full border border-cyan-300 bg-cyan-300/20 px-2 py-0.5 text-[10px] font-bold text-cyan-200">
                               ⭐ Nearest
                             </span>
                           )}

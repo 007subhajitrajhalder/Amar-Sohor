@@ -74,15 +74,14 @@ function FacilityManagementPage() {
   const [mutationError, setMutationError] = useState("");
   const [deleting, setDeleting] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [selectedStatus, setSelectedStatus] = useState("");
   const [isDarkMode, setIsDarkMode] = useState(
     localStorage.getItem("agencyTheme") !== "light"
   );
 
-  const categories = useApi("/agencies/facilities/categories", { poll: 0 });
   const query = new URLSearchParams({ limit: "50", offset: String(offset), mine: "true" });
   if (searchQuery.trim()) query.set("search", searchQuery.trim());
-  if (selectedCategory !== "all") query.set("category_id", selectedCategory);
+  if (selectedStatus) query.set("status", selectedStatus);
   const resource = useApi("/agencies/facilities?" + query);
   const facilities = (resource.data?.items || []).map(facilityView);
   const remove = async facility => {
@@ -207,7 +206,7 @@ function FacilityManagementPage() {
 
       <main className="relative z-10 mx-auto max-w-6xl px-5 py-8 md:px-10 md:py-12">
         <ApiState {...resource} />
-        <ApiState error={categories.error || mutationError} refresh={categories.error ? categories.refresh : undefined} />
+        <ApiState error={mutationError} />
         {location.state?.message && <p role="status">{location.state.message}</p>}
         {/* Navigation & Header Bar */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -292,23 +291,32 @@ function FacilityManagementPage() {
 
         {/* Filter and Search Bar */}
         <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap gap-2">
-            {[{ id: "all", label: "All Facilities" }, ...(categories.data || []).map(c => ({ id: String(c.category_id), label: c.category_name }))].map((tab) => (
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter facilities by status">
+            {[
+              { value: "", label: "All Statuses" },
+              { value: "OPEN", label: "Open" },
+              { value: "UNDER_REPAIR", label: "Under Repair" },
+              { value: "SUSPENDED", label: "Suspended" }
+            ].map((statusOption) => (
               <button
-                key={tab.id}
+                key={statusOption.value || "all"}
                 type="button"
-                onClick={() => { setSelectedCategory(tab.id); setOffset(0); }}
-                className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
-                  selectedCategory === tab.id
+                onClick={() => {
+                  setSelectedStatus(statusOption.value);
+                  setOffset(0);
+                }}
+                aria-pressed={selectedStatus === statusOption.value}
+                className={`rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition ${
+                  selectedStatus === statusOption.value
                     ? isDarkMode
-                      ? "bg-cyan-400 text-black shadow-lg shadow-cyan-400/20"
-                      : "bg-cyan-700 text-white shadow-md"
+                      ? "border-cyan-300 bg-cyan-300 text-slate-950 shadow-lg shadow-cyan-400/20"
+                      : "border-cyan-700 bg-cyan-700 text-white shadow-md"
                     : isDarkMode
-                    ? "border border-white/10 bg-white/[0.04] text-white/70 hover:bg-white/10"
-                    : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+                      ? "border-white/10 bg-white/[0.04] text-white/70 hover:bg-white/10"
+                      : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
                 }`}
               >
-                {tab.label}
+                {statusOption.label}
               </button>
             ))}
           </div>
@@ -346,8 +354,8 @@ function FacilityManagementPage() {
               <h3 className="mt-3 text-lg font-bold">No Facilities Found</h3>
               <p className="mt-1 text-xs opacity-50">
                 {searchQuery
-                  ? "Try changing your search keywords or category filter."
-                  : "No facilities currently registered in this category."}
+                  ? "Try changing your search keywords or status filter."
+                  : "No facilities currently match this status."}
               </p>
               <Link
                 to="/agency/facilities/add"

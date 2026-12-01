@@ -169,7 +169,7 @@ function AdminComplaintDetailsPage() {
       return "border-emerald-200/40 bg-emerald-400/15 text-emerald-200";
     }
     if (status === "REJECTED") {
-      return "border-rose-300/40 bg-rose-500/20 text-rose-200";
+      return "border-rose-300 bg-rose-500 text-rose-200";
     }
     return "border-white/20 bg-white/10 text-white/70";
   };
@@ -359,13 +359,14 @@ function AdminComplaintDetailsPage() {
                 Current stage: Step {currentStage} of 4 • {formatStatus(currentStatus)}
               </p>
             </div>
-            <span className="text-xs font-semibold text-cyan-200/80">
+            <span className="text-xs font-semibold text-cyan-200">
               Synchronized with municipal service records.
             </span>
           </div>
 
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {progressSteps.map((s) => {
+              const isRejectedStep = s.step === 4 && currentStatus === "REJECTED";
               const isCurrent = s.step === currentStage;
               const isPast = s.isDone;
 
@@ -373,7 +374,11 @@ function AdminComplaintDetailsPage() {
                 <div
                   key={s.step}
                   className={`group relative flex flex-col justify-between rounded-xl border p-4 transition ${
-                    isCurrent && currentStatus !== "RESOLVED"
+                    isRejectedStep
+                      ? isLightMode
+                        ? "border-rose-500/50 bg-rose-500/15 shadow-lg shadow-rose-900/10 ring-1 ring-rose-500/30"
+                        : "border-rose-400/50 bg-rose-500/15 shadow-lg shadow-rose-950/30 ring-1 ring-rose-400/30"
+                      : isCurrent && currentStatus !== "RESOLVED"
                       ? "border-cyan-300 bg-cyan-400/20 shadow-lg shadow-cyan-950/40 ring-2 ring-cyan-300/50"
                       : isPast
                       ? "border-emerald-300/40 bg-emerald-400/10"
@@ -383,18 +388,42 @@ function AdminComplaintDetailsPage() {
                   <div className="flex items-center gap-2.5">
                     <span
                       className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                        isPast
+                        isRejectedStep
+                          ? isLightMode
+                            ? "bg-rose-600 text-white"
+                            : "bg-rose-400 text-slate-950"
+                          : isPast
                           ? "bg-emerald-300 text-slate-900"
                           : isCurrent
                           ? "bg-cyan-300 text-slate-900 ring-2 ring-cyan-200/60"
                           : "bg-white/10 text-white/50"
                       }`}
                     >
-                      {isPast ? <Check size={13} strokeWidth={3} /> : isCurrent ? <CircleDashed size={13} className="animate-spin" /> : s.step}
+                      {isRejectedStep ? (
+                        <XCircle size={14} strokeWidth={2.5} />
+                      ) : isPast ? (
+                        <Check size={13} strokeWidth={3} />
+                      ) : isCurrent ? (
+                        <CircleDashed size={13} className="animate-spin" />
+                      ) : (
+                        s.step
+                      )}
                     </span>
 
                     <div className="min-w-0">
-                      <p className={`text-xs font-bold truncate ${isCurrent ? "text-cyan-100" : isPast ? "text-emerald-200" : "text-white/60"}`}>
+                      <p
+                        className={`text-xs font-bold truncate ${
+                          isRejectedStep
+                            ? isLightMode
+                              ? "text-rose-700"
+                              : "text-rose-200"
+                            : isCurrent && currentStatus !== "RESOLVED"
+                            ? "text-cyan-100"
+                            : isPast
+                            ? "text-emerald-200"
+                            : "text-white/60"
+                        }`}
+                      >
                         {s.title}
                       </p>
                       <p className="text-[10px] text-white/45">{s.date}</p>
@@ -597,7 +626,7 @@ function AdminComplaintDetailsPage() {
               </span>
             )}
             {currentStatus === "REJECTED" && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-300/40 bg-rose-500/20 px-3 py-1 text-xs font-bold text-rose-200">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-300 bg-rose-500 px-3 py-1 text-xs font-bold text-rose-200">
                 <XCircle size={13} />
                 Rejected by Agency
               </span>
@@ -626,7 +655,7 @@ function AdminComplaintDetailsPage() {
 
                   <div className="rounded-xl border border-white/10 bg-white/5 p-3">
                     <p className="text-white/40 uppercase text-[10px] font-semibold">Verification Status</p>
-                    <p className={`mt-1 font-bold text-sm ${currentStatus === "REJECTED" || complaint.resolution?.verificationStatus === "REJECTED" ? "text-rose-300" : "text-emerald-300"}`}>
+                    <p className={`mt-1 font-bold text-sm ${currentStatus === "REJECTED" || complaint.resolution?.verificationStatus === "REJECTED" ? "text-rose-500" : "text-emerald-300"}`}>
                       {complaint.resolution?.verificationStatus || (currentStatus === "REJECTED" ? "REJECTED" : "APPROVED")}
                     </p>
                   </div>

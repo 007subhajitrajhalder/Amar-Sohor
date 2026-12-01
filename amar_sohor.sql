@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3307
--- Generation Time: Nov 15, 2026 at 06:39 PM
+-- Generation Time: Dec 01, 2026 at 03:38 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -714,6 +714,16 @@ CREATE TABLE `ratings` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ;
 
+--
+-- Dumping data for table `ratings`
+--
+
+INSERT INTO `ratings` (`rating_id`, `facility_id`, `user_id`, `title`, `rating`, `created_at`) VALUES
+(1, 2, 528, 'nice job', 4, '2026-11-20 13:56:52'),
+(3, 2, 529, 'good job', 5, '2026-11-20 14:04:31'),
+(4, 8, 529, 'bad', 1, '2026-11-20 14:18:08'),
+(5, 54, 530, 'nice', 5, '2026-12-01 12:07:56');
+
 -- --------------------------------------------------------
 
 --
@@ -745,10 +755,10 @@ INSERT INTO `recommendations` (`recommendation_id`, `user_id`, `category_id`, `t
 (2, 11, 1, 'Need new dustbin near Gariahat Pantaloons', 'High footfall shoppers dumping plastic waste on footpath.', 22.5186000, 88.3653000, 'Gariahat Crossing, Kolkata', '', 'ALLOCATED', 1, '2026-10-14 07:44:36', 518),
 (3, 11, 4, 'Need two-wheeler parking spot near Howrah Station', 'Severe parking congestion along station approach road.', 22.5855000, 88.3426000, 'Howrah Station Approach Road', '', 'ALLOCATED', 4, '2026-10-14 07:44:50', 525),
 (4, 11, 1, 'Need New Segregated Waste Bins', 'Heavy footfall near Shyambazar tram terminus leads to waste littering.', 22.6042000, 88.3734000, 'Shyambazar 5-point crossing, Kolkata (Landmark: Near Netaji Statue)', '/uploads/recommendations/test_rec.jpg', 'ALLOCATED', 1, '2026-10-14 08:22:29', 518),
-(7, 529, 1, 'need dustbin', 'bad smell', NULL, NULL, 'kolkata', '/uploads/recommendations/10aa0b28da8649f6bc3370a39c0afe59.jpg', 'PENDING', 1, '2026-10-27 12:56:24', NULL),
+(7, 529, 1, 'need dustbin', 'bad smell', 22.3560000, 88.9560000, 'kolkata', '/uploads/recommendations/10aa0b28da8649f6bc3370a39c0afe59.jpg', 'PENDING', 1, '2026-10-27 12:56:24', NULL),
 (8, 529, 1, 'a dustbin is required', 'bad and foul smell', 22.4682000, 88.3286000, 'kolkata', '/uploads/recommendations/c8212faf6bd64525a961e56e029e5fa8.jpg', 'INSTALLED', 1, '2026-10-27 13:00:18', 999),
-(9, 529, 4, 'too much traffic', 'too much jam', 22.4682000, 88.3286000, 'thakurpukur', '/uploads/recommendations/9907b5b83e0041faae9056fa04dbd4d3.jpg', 'PENDING', 4, '2026-10-27 13:01:44', NULL),
-(10, 529, 1, 'bad dustbin', 'very bad place', 22.4682000, 88.3286000, 'Lat: 22.468200, Long: 88.328600', '/uploads/recommendations/1f3dfa50ffe3472ea2a7bf06baa3967f.jpg', 'REJECTED', 1, '2026-11-15 07:10:56', 999);
+(9, 529, 4, 'too much traffic', 'too much jam', 22.4682000, 88.3286000, 'thakurpukur', '/uploads/recommendations/9907b5b83e0041faae9056fa04dbd4d3.jpg', 'ALLOCATED', 4, '2026-10-27 13:01:44', 446),
+(10, 529, 1, 'bad dustbin', 'very bad place', 22.4682000, 88.3286000, 'Lat: 22.468200, Long: 88.328600', '/uploads/recommendations/1f3dfa50ffe3472ea2a7bf06baa3967f.jpg', 'APPROVED', 1, '2026-11-15 07:10:56', 999);
 
 -- --------------------------------------------------------
 
@@ -770,7 +780,8 @@ CREATE TABLE `recommendation_investigations` (
 
 INSERT INTO `recommendation_investigations` (`investigation_id`, `recommendation_id`, `description`, `submitted_at`, `verification_status`) VALUES
 (1, 8, 'Investigation started', '2026-10-27 12:45:34', 'APPROVED'),
-(8, 10, 'very bad', '2026-11-15 01:43:15', 'REJECTED');
+(8, 10, 'Investigation restarted by the assigned agency specialist.', '2026-12-01 09:04:07', 'APPROVED'),
+(9, 9, 'Assigned to Bansdroni Agent', '2026-12-01 08:41:51', 'PENDING');
 
 -- --------------------------------------------------------
 
@@ -801,10 +812,10 @@ INSERT INTO `reports` (`report_id`, `facility_id`, `user_id`, `title`, `descript
 (1, 2, 11, 'Dustbin overflowing heavily', 'Waste scattered around Gariahat market junction.', '/uploads/reports/sample.jpg', 'RESOLVED', 1, '2026-10-14 07:44:36', 518, '2026-10-26 13:27:31', NULL),
 (2, 1, 11, 'Leaking tap and broken flush', 'Water leaking continuously on College Street toilet.', '/uploads/reports/test_report.jpg', 'PENDING', 2, '2026-10-14 08:22:29', 520, NULL, NULL),
 (3, 6, 529, 'bad dustbin', 'very poor smell', '/uploads/reports/957aa16791cd4111994300ff804842cf.jpg', 'RESOLVED', 1, '2026-10-26 13:12:52', 999, '2026-10-26 13:31:29', NULL),
-(55, 67, 529, 'sdfsdfsdf', 'sdfsdfsdf', '', 'UNDER_INVESTIGATION', 1, '2026-10-26 13:29:44', 999, NULL, NULL),
+(55, 67, 529, 'sdfsdfsdf', 'sdfsdfsdf', '', 'REJECTED', 1, '2026-10-26 13:29:44', 999, '2026-11-17 16:34:56', '[Report Rejected by Agent: badd]'),
 (56, 24, 529, 'very bad', 'wak thu', '/uploads/reports/ea265c3d5c224feb8ae86ccdeeed2603.jpg', 'PENDING', 2, '2026-10-26 14:04:19', 163, NULL, NULL),
 (57, 5, 529, 'overflowing', 'bad smell', '/uploads/reports/00b83cc4d7dc49728e9e75cb4462fcbe.jpg', 'PENDING', 1, '2026-11-06 08:13:57', 519, NULL, '[AI Validation: ACCEPTED - Overflowing Dustbin (75.2% confidence)]'),
-(59, 69, 529, 'dustbin overflowing', 'very bad dustbins', '/uploads/reports/1e07f33ccec54e8bbd5c251cca171669.jpg', 'UNDER_INVESTIGATION', 1, '2026-11-10 08:18:26', 999, NULL, '[AI Validation: ACCEPTED - Broken Bin (41.4% confidence)]'),
+(59, 69, 529, 'dustbin overflowing', 'very bad dustbins', '/uploads/reports/1e07f33ccec54e8bbd5c251cca171669.jpg', 'UNDER_INVESTIGATION', 1, '2026-11-10 08:18:26', 999, NULL, '[AI Validation: ACCEPTED - Broken Bin (41.4% confidence)]\n[Report Reopened by Agent for Investigation]'),
 (60, 70, 529, 'such bad', 'bad', '/uploads/reports/5a8d049fd638463caf4d6e5c45da22ab.jpg', 'RESOLVED', 1, '2026-11-15 07:39:50', 999, '2026-11-15 08:02:38', '[AI Validation: ACCEPTED - Broken Bin (41.4% confidence)]\n[Resolution AI Verification: AI Assessment: Overflowing Dustbin (39.2% confidence, Scene Match: 27.3%)]'),
 (61, 70, 529, 'bad', 'bad', '/uploads/reports/6ac0cce512414992ad2460ba2ce4638a.jpg', 'UNDER_INVESTIGATION', 1, '2026-11-15 08:11:51', 999, NULL, '[AI Validation: ACCEPTED - Overflowing Dustbin (90.4% confidence)]');
 
@@ -830,10 +841,11 @@ CREATE TABLE `report_resolution_submissions` (
 --
 
 INSERT INTO `report_resolution_submissions` (`resolution_id`, `report_id`, `agent_id`, `resolution_photo`, `submitted_at`, `verification_status`, `description`, `completion_date`) VALUES
-(1, 1, 9, '/uploads/resolutions/6465f8c16ca64f09b7d7edc66a4f0079.png', '2026-10-26 13:07:39', 'PENDING', 'Repaired the reported facility on site. All issues resolved.', '2026-10-26'),
 (3, 1, 9, '/uploads/resolutions/dcdc9124202d4b5db35c9f23b40e6fee.png', '2026-10-26 13:27:31', 'APPROVED', 'Fixed leak and replaced tap. Everything verified operational.', '2026-10-26'),
 (4, 3, 999, '/uploads/resolutions/b813a5cae5af451fb70489abae6d73df.jpg', '2026-10-26 13:31:29', 'APPROVED', 'done', '2026-10-26'),
-(7, 60, 999, '/uploads/resolutions/a66f8833f44f4e98a5ba255345ababc2.jpg', '2026-11-15 08:02:38', 'APPROVED', 'done bro\n\n[AI Assessment: Overflowing Dustbin (39.2% confidence, Scene Match: 27.3%)]', '2026-10-28');
+(7, 60, 999, '/uploads/resolutions/a66f8833f44f4e98a5ba255345ababc2.jpg', '2026-11-15 08:02:38', 'APPROVED', 'done bro\n\n[AI Assessment: Overflowing Dustbin (39.2% confidence, Scene Match: 27.3%)]', '2026-10-28'),
+(11, 59, 999, '/uploads/reports/1e07f33ccec54e8bbd5c251cca171669.jpg', '2026-11-15 15:05:51', 'PENDING', 'Rejection Reason: bad', '2026-11-15'),
+(12, 55, 999, '', '2026-11-17 16:34:56', 'REJECTED', 'Rejection Reason: badd', '2026-11-17');
 
 -- --------------------------------------------------------
 
@@ -1377,7 +1389,9 @@ INSERT INTO `users` (`user_id`, `full_name`, `email`, `phone`, `password_hash`, 
 (528, 'Admin', 'admin@gmail.com', '0123456789', '$2b$12$0QjOoTDgyG7EptOw1awnde05K.v9baz7PgAy6BGmBIdC.qmnACY0C', '2026-10-25 14:00:46', 'ADMIN'),
 (529, 'User', 'user@gmail.com', '1234567890', '$2b$12$XCSGuPFJbfg.7CokPWkc2ORldkAF9oFKpPrMvunNhVg5kiUXlJKpK', '2026-10-25 15:26:47', 'USER'),
 (530, 'Agent', 'agent@gmail.com', '9999999999', '$2b$12$xRiAMBtB0Qk3Busa/PkHbeNCycHwKRDtqIylkd3ZTDjg8dB6LJNPS', '2026-10-25 15:44:49', 'AGENT'),
-(531, 'Test', 'test@gmail.com', '8100313754', '$2b$12$c19wXG8xQKO2JPVdHkV7Gu/0/32WBM.Iwoqv0l/AEAf5nDPcczyvq', '2026-10-28 17:25:42', 'AGENT');
+(531, 'Test', 'test@gmail.com', '963258741', '$2b$12$c19wXG8xQKO2JPVdHkV7Gu/0/32WBM.Iwoqv0l/AEAf5nDPcczyvq', '2026-10-28 17:25:42', 'AGENT'),
+(532, 'Raj Halder', '007rajhalder@gmail.com', '8100313754', '$2b$12$LQamA4xjyCiK2fpRDYFMXOx7ywFCiJZCpSCso/tB9kSsgAplBBQge', '2026-11-20 14:08:18', 'USER'),
+(533, 'Subhajit Halder', '007subhajitrajhalder@gmail.com', '9875381849', '$2b$12$xViW/Sq82.co60xhP1Fnz.qf8dy6rwdXZ6Weax1STsD6MyNSy/c6q', '2026-11-20 14:09:24', 'USER');
 
 --
 -- Indexes for dumped tables
@@ -1514,7 +1528,7 @@ ALTER TABLE `recommendations`
 -- AUTO_INCREMENT for table `recommendation_investigations`
 --
 ALTER TABLE `recommendation_investigations`
-  MODIFY `investigation_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `investigation_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `reports`
@@ -1526,13 +1540,13 @@ ALTER TABLE `reports`
 -- AUTO_INCREMENT for table `report_resolution_submissions`
 --
 ALTER TABLE `report_resolution_submissions`
-  MODIFY `resolution_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `resolution_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `user_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=532;
+  MODIFY `user_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=535;
 
 --
 -- Constraints for dumped tables

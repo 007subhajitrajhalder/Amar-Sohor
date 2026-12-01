@@ -198,7 +198,7 @@ function AllComplaintsPage() {
     if (status === "REJECTED") {
       return {
         icon: XCircle,
-        badge: "border-rose-300/40 bg-rose-500/20 text-rose-200"
+        badge: "border-rose-300 bg-rose-500 text-rose-200"
       };
     }
 
@@ -297,7 +297,7 @@ function AllComplaintsPage() {
         {/* 5 Analytical Cards Derived from Live Backend Data */}
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {/* Card 1: Total */}
-          <article className="admin-glass-card relative overflow-hidden rounded-2xl border border-white/20 p-5 text-white shadow-xl backdrop-blur-2xl">
+          <article className="admin-glass-card relative overflow-hidden rounded-2xl border border-white/30 bg-zinc-100/[0.06] p-5 text-white shadow-xl shadow-cyan-950/25 ring-1 ring-inset ring-white/15 backdrop-blur-2xl">
             <div className="flex items-start justify-between">
               <div className="rounded-xl border border-cyan-300/30 bg-cyan-400/15 p-2.5 text-cyan-200">
                 <ClipboardList size={20} aria-hidden="true" />
@@ -312,7 +312,7 @@ function AllComplaintsPage() {
           </article>
 
           {/* Card 2: Pending */}
-          <article className="admin-glass-card relative overflow-hidden rounded-2xl border border-white/20 p-5 text-white shadow-xl backdrop-blur-2xl">
+          <article className="admin-glass-card relative overflow-hidden rounded-2xl border border-white/30 bg-zinc-100/[0.06] p-5 text-white shadow-xl shadow-cyan-950/25 ring-1 ring-inset ring-white/15 backdrop-blur-2xl">
             <div className="flex items-start justify-between">
               <div className="rounded-xl border border-amber-300/30 bg-amber-400/15 p-2.5 text-amber-200">
                 <Clock3 size={20} aria-hidden="true" />
@@ -327,7 +327,7 @@ function AllComplaintsPage() {
           </article>
 
           {/* Card 3: Under Investigation */}
-          <article className="admin-glass-card relative overflow-hidden rounded-2xl border border-white/20 p-5 text-white shadow-xl backdrop-blur-2xl">
+          <article className="admin-glass-card relative overflow-hidden rounded-2xl border border-white/30 bg-zinc-100/[0.06] p-5 text-white shadow-xl shadow-cyan-950/25 ring-1 ring-inset ring-white/15 backdrop-blur-2xl">
             <div className="flex items-start justify-between">
               <div className="rounded-xl border border-cyan-300/30 bg-cyan-400/15 p-2.5 text-cyan-200">
                 <Activity size={20} aria-hidden="true" />
@@ -342,7 +342,7 @@ function AllComplaintsPage() {
           </article>
 
           {/* Card 4: Resolved */}
-          <article className="admin-glass-card relative overflow-hidden rounded-2xl border border-white/20 p-5 text-white shadow-xl backdrop-blur-2xl">
+          <article className="admin-glass-card relative overflow-hidden rounded-2xl border border-white/30 bg-zinc-100/[0.06] p-5 text-white shadow-xl shadow-cyan-950/25 ring-1 ring-inset ring-white/15 backdrop-blur-2xl">
             <div className="flex items-start justify-between">
               <div className="rounded-xl border border-emerald-300/30 bg-emerald-400/15 p-2.5 text-emerald-200">
                 <CheckCircle2 size={20} aria-hidden="true" />
@@ -357,33 +357,33 @@ function AllComplaintsPage() {
           </article>
 
           {/* Card 5: Rejected */}
-          <article className="admin-glass-card relative overflow-hidden rounded-2xl border border-white/20 p-5 text-white shadow-xl backdrop-blur-2xl">
+          <article className="admin-glass-card relative overflow-hidden rounded-2xl border border-white/30 bg-zinc-100/[0.06] p-5 text-white shadow-xl shadow-cyan-950/25 ring-1 ring-inset ring-white/15 backdrop-blur-2xl">
             <div className="flex items-start justify-between">
               <div className="rounded-xl border border-rose-300 bg-rose-500 p-2.5 text-rose-200">
                 <XCircle size={20} aria-hidden="true" />
               </div>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-rose-300">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-rose-500">
                 Rejected
               </span>
             </div>
             <p className="mt-4 text-xs font-semibold text-white/60">Rejected Cases</p>
-            <h2 className="mt-0.5 text-3xl font-bold tracking-tight text-rose-300">{rejectedCount}</h2>
+            <h2 className="mt-0.5 text-3xl font-bold tracking-tight text-rose-500">{rejectedCount}</h2>
             <p className="mt-1 text-xs text-white/45">Turned down or invalid</p>
           </article>
         </div>
 
-        {/* Controls Bar: Search, Status Filter & Sorting */}
-        <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <h2 className="text-xl font-bold text-white">Complaint Reports</h2>
-            <p className="mt-0.5 text-xs text-white/50">
-              Showing {filteredComplaints.length} of {totalCount} records
-            </p>
-          </div>
+        {/* Controls Card: Header, Search, Status Filter & Sorting */}
+        <div className="admin-glass-card mt-8 space-y-4 rounded-2xl border border-white/20 bg-zinc-100/[0.06] p-5 text-white shadow-xl shadow-cyan-950/20 ring-1 ring-inset ring-white/15 backdrop-blur-xl">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-xl font-bold text-white">Complaint Reports</h2>
+              <p className="mt-0.5 text-xs text-white/50">
+                Showing {filteredComplaints.length} of {totalCount} records
+              </p>
+            </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             {/* Search Box */}
-            <div className="relative w-full sm:w-64">
+            <div className="relative w-full sm:w-72">
               <Search
                 size={16}
                 className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-white/45"
@@ -416,7 +416,9 @@ function AllComplaintsPage() {
                 </span>
               )}
             </div>
+          </div>
 
+          <div className="flex flex-col gap-3 border-t border-white/10 pt-4 md:flex-row md:items-center md:justify-between">
             {/* Status Filter Buttons */}
             <div className="flex flex-wrap items-center gap-1.5" aria-label="Filter complaints by status">
               {[
@@ -443,15 +445,24 @@ function AllComplaintsPage() {
             </div>
 
             {/* Sort Dropdown & Asc/Desc Toggle */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 self-end md:self-auto">
               <select
                 value={sortKey}
                 onChange={(e) => setSortKey(e.target.value)}
                 aria-label="Sort complaints by"
-                className="rounded-xl border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white outline-none backdrop-blur-xl transition hover:border-white/40 focus:border-cyan-200"
+                className={`rounded-xl border px-3 py-1.5 text-xs font-semibold outline-none backdrop-blur-xl transition focus:border-cyan-200 ${
+                  isLightMode
+                    ? "border-slate-300 bg-white/80 text-slate-800 hover:border-slate-400"
+                    : "border-white/20 bg-white/10 text-white hover:border-white/40"
+                }`}
+                style={{ colorScheme: isLightMode ? "light" : "dark" }}
               >
                 {SORT_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value} className="bg-slate-900 text-white">
+                  <option
+                    key={opt.value}
+                    value={opt.value}
+                    className={isLightMode ? "bg-white text-slate-900" : "bg-slate-900 text-white"}
+                  >
                     {opt.label}
                   </option>
                 ))}
@@ -480,7 +491,7 @@ function AllComplaintsPage() {
             return (
               <article
                 key={complaint.id}
-                className="admin-glass-card group flex flex-col justify-between gap-4 rounded-2xl border border-white/20 p-5 text-white shadow-xl backdrop-blur-xl transition duration-300 hover:border-cyan-300/40 hover:bg-white/[0.08] lg:flex-row lg:items-center"
+                className="admin-glass-card admin-complaint-card group flex flex-col justify-between gap-4 rounded-2xl border border-white/20 bg-zinc-100/[0.06] p-5 text-white shadow-xl shadow-cyan-950/20 ring-1 ring-inset ring-white/15 backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:border-cyan-300/40 hover:bg-zinc-100/[0.09] hover:shadow-cyan-950/40 lg:flex-row lg:items-center"
               >
                 <div className="flex min-w-0 flex-1 items-start gap-4">
                   <div className="dashboard-icon-box flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-cyan-300/25 bg-cyan-400/15 text-cyan-200">
@@ -508,9 +519,9 @@ function AllComplaintsPage() {
                   </div>
                 </div>
 
-                <div className="grid gap-3 sm:grid-cols-2 lg:w-[380px]">
-                  <div className="min-w-0">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-white/50">
+                <div className="grid gap-2.5 sm:grid-cols-2 lg:w-[380px]">
+                  <div className="min-w-0 rounded-xl border border-white/10 bg-white/5 px-3 py-2">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-white/50">
                       Citizen
                     </p>
                     <p className="mt-0.5 flex items-center gap-1.5 text-xs sm:text-sm font-semibold truncate">
@@ -519,8 +530,8 @@ function AllComplaintsPage() {
                     </p>
                   </div>
 
-                  <div className="min-w-0">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-white/50">
+                  <div className="min-w-0 rounded-xl border border-white/10 bg-white/5 px-3 py-2">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-white/50">
                       Assigned Agency
                     </p>
                     <p className="mt-0.5 flex items-center gap-1.5 text-xs sm:text-sm font-semibold truncate">
@@ -532,10 +543,17 @@ function AllComplaintsPage() {
 
                 <div className="flex flex-wrap items-center gap-3 lg:w-[300px] lg:flex-nowrap lg:justify-end">
                   <span
-                    className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 text-xs font-bold ${statusInfo.badge}`}
+                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${statusInfo.badge}`}
                   >
                     <StatusIcon size={12} aria-hidden="true" />
-                    {formatStatus(complaint.status)}
+                    {complaint.status === "UNDER_INVESTIGATION" ? (
+                      <span className="text-center leading-tight">
+                        Under<br />
+                        Investigation
+                      </span>
+                    ) : (
+                      formatStatus(complaint.status)
+                    )}
                   </span>
 
                   <span className="text-xs text-white/50 whitespace-nowrap">
@@ -555,7 +573,7 @@ function AllComplaintsPage() {
           })}
 
           {filteredComplaints.length === 0 && (
-            <div className="admin-glass-card rounded-2xl border border-white/20 px-6 py-14 text-center text-white shadow-xl backdrop-blur-xl">
+            <div className="admin-glass-card rounded-2xl border border-white/20 bg-zinc-100/[0.06] px-6 py-14 text-center text-white shadow-xl shadow-cyan-950/20 ring-1 ring-inset ring-white/15 backdrop-blur-xl">
               <Search size={28} className="mx-auto text-cyan-200/70" aria-hidden="true" />
               <h2 className="mt-4 text-lg font-bold">No complaints match your criteria</h2>
               <p className="mt-1.5 text-xs text-white/55">

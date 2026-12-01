@@ -85,7 +85,7 @@ function UserManagementPage() {
     switch (role) {
       case "ADMIN":
         return (
-          <span className="inline-flex items-center gap-1 rounded-full border border-rose-400/40 bg-rose-500/20 px-2.5 py-0.5 text-xs font-bold text-rose-300">
+          <span className="inline-flex items-center gap-1 rounded-full border border-rose-400 bg-rose-500 px-2.5 py-0.5 text-xs font-bold text-rose-300">
             <ShieldAlert size={12} />
             ADMIN
           </span>
@@ -210,64 +210,66 @@ function UserManagementPage() {
             </div>
           </div>
 
-          {/* Role Filter Chips and Search */}
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="relative flex-1">
-              <Search
-                size={17}
-                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-white/45"
-                aria-hidden="true"
-              />
-              <input
-                type="search"
-                value={searchTerm}
-                onChange={(event) => setSearchTerm(event.target.value)}
-                placeholder="Search by name, email, phone, or role..."
-                aria-label="Search users"
-                className="w-full rounded-xl border border-white/20 bg-white/10 py-3 pl-11 pr-10 text-sm text-white outline-none backdrop-blur-xl transition placeholder:text-white/40 focus:border-cyan-200/70 focus:ring-2 focus:ring-cyan-300/20"
-              />
-              {searchTerm && (
-                <button
-                  type="button"
-                  onClick={() => setSearchTerm("")}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-white/50 hover:text-white"
-                >
-                  <X size={16} />
-                </button>
-              )}
+          {/* Role Filter Chips and Search Card */}
+          <div className="admin-glass-card mt-8 space-y-4 rounded-2xl border border-white/20 bg-zinc-100/[0.06] p-5 text-white shadow-xl shadow-cyan-950/20 ring-1 ring-inset ring-white/15 backdrop-blur-xl">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+              <div className="relative flex-1">
+                <Search
+                  size={17}
+                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-white/45"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={searchTerm}
+                  onChange={(event) => setSearchTerm(event.target.value)}
+                  placeholder="Search by name, email, phone, or role..."
+                  aria-label="Search users"
+                  className="w-full rounded-xl border border-white/20 bg-white/10 py-2.5 pl-11 pr-10 text-sm text-white outline-none backdrop-blur-xl transition placeholder:text-white/40 focus:border-cyan-200/70 focus:ring-2 focus:ring-cyan-300/20"
+                />
+                {searchTerm && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchTerm("")}
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-white/50 hover:text-white"
+                  >
+                    <X size={16} />
+                  </button>
+                )}
+              </div>
+
+              {/* Role Filter Buttons */}
+              <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 p-1 backdrop-blur-md">
+                {[
+                  { id: "ALL", label: `All (${roleCounts.ALL})` },
+                  { id: "USER", label: `Citizens (${roleCounts.USER || 0})` },
+                  { id: "AGENT", label: `Officers (${roleCounts.AGENT || 0})` },
+                  { id: "ADMIN", label: `Admins (${roleCounts.ADMIN || 0})` },
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setRoleFilter(tab.id)}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                      roleFilter === tab.id
+                        ? "bg-cyan-500/30 text-cyan-100 shadow-sm border border-cyan-400/40"
+                        : "text-white/60 hover:text-white hover:bg-white/5"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            {/* Role Filter Buttons */}
-            <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 p-1 backdrop-blur-md">
-              {[
-                { id: "ALL", label: `All (${roleCounts.ALL})` },
-                { id: "USER", label: `Citizens (${roleCounts.USER || 0})` },
-                { id: "AGENT", label: `Officers (${roleCounts.AGENT || 0})` },
-                { id: "ADMIN", label: `Admins (${roleCounts.ADMIN || 0})` },
-              ].map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setRoleFilter(tab.id)}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                    roleFilter === tab.id
-                      ? "bg-cyan-500/30 text-cyan-100 shadow-sm border border-cyan-400/40"
-                      : "text-white/60 hover:text-white hover:bg-white/5"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
+            <div className="border-t border-white/10 pt-3 text-xs text-white/50 text-right">
+              Showing <strong className="text-white font-bold">{filteredUsers.length}</strong> of{" "}
+              {users.length} accounts
             </div>
-          </div>
-
-          <div className="mt-3 text-xs text-white/50 text-right">
-            Showing <strong className="text-white font-bold">{filteredUsers.length}</strong> of{" "}
-            {users.length} accounts
           </div>
 
           {/* User Cards List */}
-          <div className="mt-4 grid gap-4">
+          <div className="mt-6 grid gap-4">
             {filteredUsers.map((user) => (
               <article
                 key={user.id}

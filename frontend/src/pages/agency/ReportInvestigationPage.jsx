@@ -602,7 +602,7 @@ function ReportInvestigationPage() {
                     type="button"
                     disabled={saving}
                     onClick={() => setRejectModalOpen(true)}
-                    className="rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 font-bold text-rose-300 shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-rose-500/20"
+                    className="rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 font-bold text-rose-500 shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-rose-500/20"
                   >
                     Reject Report
                   </button>
@@ -612,7 +612,7 @@ function ReportInvestigationPage() {
                   <div className={`mt-3 rounded-2xl border p-4 space-y-3 ${
                     isDark ? "border-rose-500/30 bg-rose-950/20" : "border-rose-200 bg-rose-50"
                   }`}>
-                    <p className="text-sm font-bold text-rose-400">
+                    <p className="text-sm font-bold text-rose-500">
                       Confirm Report Rejection
                     </p>
                     <p className={`text-xs ${isDark ? "text-slate-300" : "text-slate-600"}`}>
@@ -658,7 +658,7 @@ function ReportInvestigationPage() {
                             <div className="flex h-10 w-10 items-center justify-center rounded-full bg-rose-500/10 text-rose-400 mb-2">
                               <ImageIcon size={20} />
                             </div>
-                            <span className="text-xs font-semibold text-rose-300">
+                            <span className="text-xs font-semibold text-rose-500">
                               Select On-Site Inspection Photograph
                             </span>
                             <span className={`text-[11px] mt-0.5 ${isDark ? "text-slate-400" : "text-slate-500"}`}>

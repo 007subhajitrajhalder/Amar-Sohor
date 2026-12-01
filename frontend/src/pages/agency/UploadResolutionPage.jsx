@@ -377,7 +377,7 @@ function UploadResolutionPage() {
                 Report #{reportId}
               </p>
               {requiresAiValidation && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-0.5 text-xs font-medium text-cyan-300">
+                <span className="inline-flex items-center gap-1 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-0.5 text-xs font-medium text-cyan-500">
                   <Sparkles size={12} /> AI Verified Facility
                 </span>
               )}

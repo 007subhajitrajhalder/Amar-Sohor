@@ -217,7 +217,7 @@ function AdminRecommendationProgressPage() {
             <span
               className={`inline-flex items-center gap-2 self-start rounded-full border px-4 py-2 text-xs font-bold ${
                 isRejected
-                  ? "border-rose-400/50 bg-rose-500/15 text-rose-200"
+                  ? "border-rose-400 bg-rose-500 text-rose-200"
                   : !member
                   ? "border-amber-300/40 bg-amber-400/15 text-amber-200"
                   : currentStage === 5
@@ -286,13 +286,13 @@ function AdminRecommendationProgressPage() {
 
         {/* Rejection Notification if Rejected */}
         {isRejected && (
-          <div className="admin-glass-card mt-6 rounded-2xl border border-rose-400/40 bg-rose-500/15 p-5 text-white backdrop-blur-xl">
+          <div className="admin-glass-card mt-6 rounded-2xl border border-rose-400 bg-rose-500 p-5 text-white backdrop-blur-xl">
             <div className="flex items-start gap-3.5">
-              <div className="rounded-xl border border-rose-400/40 bg-rose-500/25 p-2.5 text-rose-300 shrink-0">
+              <div className="rounded-xl border border-rose-400 bg-rose-500 p-2.5 text-rose-300 shrink-0">
                 <XCircle size={22} />
               </div>
               <div>
-                <h3 className="font-bold text-rose-200 text-base">Civic Proposal Rejected</h3>
+                <h3 className="font-bold text-rose-00 text-base">Civic Proposal Rejected</h3>
                 <p className="mt-1 text-xs text-white/85 leading-relaxed">
                   <strong>Rejection Rationale:</strong> {recommendation.rejectionReason || recommendation.reviewNotes || "Technical feasibility study indicated location or municipal clearance constraints."}
                 </p>
@@ -323,7 +323,7 @@ function AdminRecommendationProgressPage() {
                   key={s.stage}
                   className={`group relative flex flex-col items-center justify-center rounded-xl border p-4 text-center transition ${
                     isThisRejected
-                      ? "border-rose-400 bg-rose-500/20 shadow-lg shadow-rose-950/40 ring-2 ring-rose-400/50"
+                      ? "border-rose-400 bg-rose-500 shadow-lg shadow-rose-950 ring-2 ring-rose-400"
                       : isCurrent
                       ? "border-cyan-300 bg-cyan-400/20 shadow-lg shadow-cyan-950/40 ring-2 ring-cyan-300/50"
                       : isPast
@@ -554,7 +554,7 @@ function AdminRecommendationProgressPage() {
                       <div
                         key={idx}
                         className={`relative flex items-start gap-3 border-l-2 pl-3.5 py-1 text-xs ${
-                          isEntryRejected ? "border-rose-400/50" : "border-cyan-300/30"
+                          isEntryRejected ? "border-rose-400" : "border-cyan-300/30"
                         }`}
                       >
                         <span
@@ -563,14 +563,14 @@ function AdminRecommendationProgressPage() {
                           }`}
                         />
                         <div className="min-w-0 flex-1">
-                          <p className={`font-semibold ${isEntryRejected ? "text-rose-200" : "text-white"}`}>
+                          <p className={`font-semibold ${isEntryRejected ? "text-rose-500" : "text-white"}`}>
                             {entry.action}
                           </p>
                           {entry.description && (
                             <p
                               className={`mt-1 text-xs leading-relaxed break-words rounded-lg border p-2 ${
                                 isEntryRejected
-                                  ? "border-rose-400/20 bg-rose-500/10 text-rose-100"
+                                  ? "border-rose-400 bg-rose-500 text-rose-100"
                                   : "border-white/10 bg-white/5 text-white/80"
                               }`}
                             >
@@ -579,7 +579,7 @@ function AdminRecommendationProgressPage() {
                           )}
                           <p className="mt-1 text-[11px] text-white/50">
                             {entry.actor && (
-                              <span className={isEntryRejected ? "text-rose-300" : "text-cyan-200"}>
+                              <span className={isEntryRejected ? "text-rose-500" : "text-cyan-200"}>
                                 {entry.actor} •{" "}
                               </span>
                             )}
