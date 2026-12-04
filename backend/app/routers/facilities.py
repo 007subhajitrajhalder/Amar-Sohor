@@ -3,7 +3,7 @@ from datetime import datetime, timezone, timedelta
 
 from typing import List, Optional
 from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
-from sqlalchemy import text
+from sqlalchemy import func, text
 from sqlalchemy.orm import Session
 from pydantic import BaseModel, ConfigDict
 
@@ -55,6 +55,8 @@ class FacilityOut(BaseModel):
     active_report_status: Optional[str] = None
     distance_km: Optional[float] = None
     distance_label: Optional[str] = None
+    rating: Optional[float] = None
+    rating_count: int = 0
 
 
 class LocationSuggestion(BaseModel):
@@ -142,6 +144,62 @@ def suggest_locations(
     return suggestions[:10]
 
 
+def _rating_stats_map(db: Session, facility_ids: List[int]) -> dict[int, tuple[float, int]]:
+    """Fetch rounded average rating and review count per facility in a single grouped query."""
+    if not facility_ids:
+        return {}
+    rows = (
+        db.query(
+            Rating.facility_id,
+            func.avg(Rating.rating),
+            func.count(Rating.rating_id),
+        )
+        .filter(Rating.facility_id.in_(facility_ids))
+        .group_by(Rating.facility_id)
+        .all()
+    )
+    return {
+        fid: (round(float(avg_val), 1), int(cnt))
+        for fid, avg_val, cnt in rows
+        if avg_val is not None
+    }
+
+
+def _serialize_public_facility(
+    f: Facility,
+    rating_stats: dict[int, tuple[float, int]],
+    dist_km: Optional[float] = None,
+) -> dict:
+    """Serialize a public facility record with optional distance and aggregated rating stats."""
+    cat = f.category
+    agency = cat.agency if cat else None
+    avg_rating, rating_count = rating_stats.get(f.facility_id, (None, 0))
+
+    dist_label = None
+    rounded_dist = None
+    if dist_km is not None:
+        rounded_dist = round(dist_km, 3)
+        dist_label = f"{int(round(dist_km * 1000))} m" if dist_km < 1.0 else f"{dist_km:.2f} km"
+
+    return {
+        "facility_id": f.facility_id,
+        "facility_name": f.facility_name,
+        "category_id": f.category_id,
+        "category_name": cat.category_name.lower() if cat else "facility",
+        "latitude": float(f.latitude) if f.latitude is not None else 0.0,
+        "longitude": float(f.longitude) if f.longitude is not None else 0.0,
+        "address": f.address,
+        "status": f.status,
+        "agency_name": agency.agency_name if agency else "KMC Department",
+        "photo_url": f.photo_url,
+        "additional_notes": f.additional_notes,
+        "distance_km": rounded_dist,
+        "distance_label": dist_label,
+        "rating": avg_rating,
+        "rating_count": rating_count,
+    }
+
+
 @router.get("/facilities", response_model=List[FacilityOut])
 @router.get("/facilities/", response_model=List[FacilityOut])
 def list_facilities(
@@ -190,66 +248,25 @@ def list_facilities(
 
         facility_ids = [r[0] for r in rows]
         dist_map = {r[0]: float(r[1]) for r in rows}
+        rating_stats = _rating_stats_map(db, facility_ids)
 
         facilities = db.query(Facility).filter(Facility.facility_id.in_(facility_ids)).all()
         fac_by_id = {f.facility_id: f for f in facilities}
 
-        result = []
-        for fid in facility_ids:
-            f = fac_by_id.get(fid)
-            if not f:
-                continue
-            cat = f.category
-            agency = cat.agency if cat else None
-            dist_km = dist_map.get(fid, 0.0)
-            if dist_km < 1.0:
-                dist_label = f"{int(round(dist_km * 1000))} m"
-            else:
-                dist_label = f"{dist_km:.2f} km"
-
-            result.append({
-                "facility_id": f.facility_id,
-                "facility_name": f.facility_name,
-                "category_id": f.category_id,
-                "category_name": cat.category_name.lower() if cat else "facility",
-                "latitude": float(f.latitude) if f.latitude else 0.0,
-                "longitude": float(f.longitude) if f.longitude else 0.0,
-                "address": f.address,
-                "status": f.status,
-                "agency_name": agency.agency_name if agency else "KMC Department",
-                "photo_url": f.photo_url,
-                "additional_notes": f.additional_notes,
-                "distance_km": round(dist_km, 3),
-                "distance_label": dist_label,
-            })
-        return result
+        return [
+            _serialize_public_facility(fac_by_id[fid], rating_stats, dist_map.get(fid, 0.0))
+            for fid in facility_ids
+            if fid in fac_by_id
+        ]
 
     # When user location is not specified, return all available facilities in the project
     query = db.query(Facility)
     if target_cat_id:
         query = query.filter(Facility.category_id == target_cat_id)
     facilities = query.all()
+    rating_stats = _rating_stats_map(db, [f.facility_id for f in facilities])
 
-    result = []
-    for f in facilities:
-        cat = f.category
-        agency = cat.agency if cat else None
-        result.append({
-            "facility_id": f.facility_id,
-            "facility_name": f.facility_name,
-            "category_id": f.category_id,
-            "category_name": cat.category_name.lower() if cat else "facility",
-            "latitude": float(f.latitude) if f.latitude else 0.0,
-            "longitude": float(f.longitude) if f.longitude else 0.0,
-            "address": f.address,
-            "status": f.status,
-            "agency_name": agency.agency_name if agency else "KMC Department",
-            "photo_url": f.photo_url,
-            "additional_notes": f.additional_notes,
-            "distance_km": None,
-            "distance_label": None,
-        })
-    return result
+    return [_serialize_public_facility(f, rating_stats) for f in facilities]
 
 
 class PublicCategoryResponse(BaseModel):
@@ -310,24 +327,15 @@ def get_public_facility(facility_id: int, db: Session = Depends(get_db)):
         ).order_by(Report.report_id.desc()).first()
 
     target_report = active_report or recent_rejected
-
-    return {
-        "facility_id": f.facility_id,
-        "facility_name": f.facility_name,
-        "category_id": f.category_id,
-        "category_name": cat.category_name.lower() if cat else "facility",
-        "latitude": float(f.latitude) if f.latitude else 0.0,
-        "longitude": float(f.longitude) if f.longitude else 0.0,
-        "address": f.address,
-        "status": f.status,
-        "agency_name": agency.agency_name if agency else "KMC Department",
-        "photo_url": f.photo_url,
-        "additional_notes": f.additional_notes,
+    rating_stats = _rating_stats_map(db, [f.facility_id])
+    payload = _serialize_public_facility(f, rating_stats)
+    payload.update({
         "has_active_report": target_report is not None,
         "active_report_id": target_report.report_id if target_report else None,
         "active_report_title": target_report.title if target_report else None,
         "active_report_status": target_report.status if target_report else None,
-    }
+    })
+    return payload
 
 
 # ==========================================

@@ -18,6 +18,7 @@ import {
   Phone,
   Mail,
   Flag,
+  ExternalLink,
 } from "lucide-react";
 
 const logo = new URL("../../assets/logo.png", import.meta.url).href;
@@ -702,7 +703,7 @@ function MapViewPage() {
 
                     {/* INFO */}
 
-                    <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs">
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3 text-xs">
 
                       <div className="flex items-center gap-1.5 text-white/50">
                         <Navigation
@@ -717,27 +718,56 @@ function MapViewPage() {
                       <div className="flex items-center gap-1.5 text-white/50">
                         <Star
                           size={13}
-                          className="text-lime-300"
+                          className={
+                            facility.rating != null
+                              ? "fill-lime-300 text-lime-300 shrink-0"
+                              : "text-lime-300 shrink-0"
+                          }
                         />
-                        {facility.rating ?? "Not rated"}
+                        <span className={facility.rating != null ? "font-semibold text-white/85" : ""}>
+                          {facility.rating != null
+                            ? `${Number(facility.rating).toFixed(1)}${
+                                facility.rating_count
+                                  ? ` rated by ${facility.rating_count} ${facility.rating_count === 1 ? "person" : "persons"}`
+                                  : ""
+                              }`
+                            : "Not rated"}
+                        </span>
                       </div>
 
                       <div className="flex items-center gap-1.5 text-white/40">
                         <Clock size={13} />
-                        Open
+                       
                       </div>
 
                     </div>
 
-                    {/* VIEW DETAILS */}
+                    {/* VIEW DETAILS + GOOGLE MAPS REDIRECT */}
 
-                    <Link
-                      to={`/facilities/${facility.id}`}
-                      className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] py-2.5 text-xs sm:text-sm font-medium transition duration-300 hover:border-lime-300/30 hover:bg-lime-300 hover:text-black"
-                    >
-                      View Details
-                      <ChevronRight size={15} />
-                    </Link>
+                    <div className="mt-4 flex items-center gap-2">
+                      <Link
+                        to={`/facilities/${facility.id}`}
+                        className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] py-2.5 text-xs sm:text-sm font-medium transition duration-300 hover:border-lime-300/30 hover:bg-lime-300 hover:text-black"
+                      >
+                        View Details
+                        <ChevronRight size={15} />
+                      </Link>
+
+                      {facility.latitude != null && facility.longitude != null && (
+                        <a
+                          href={`https://www.google.com/maps?q=${facility.latitude},${facility.longitude}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          title="Open facility location in Google Maps"
+                          aria-label={`Open ${facility.name} location in Google Maps`}
+                          className="flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-lime-300/25 bg-lime-300/10 px-3 py-2.5 text-xs sm:text-sm font-semibold text-lime-300 transition duration-300 hover:bg-lime-300 hover:text-black"
+                        >
+                          <MapPin size={14} />
+                          <span>Map</span>
+                          <ExternalLink size={13} />
+                        </a>
+                      )}
+                    </div>
 
                     {/* REPORT ISSUE */}
 
