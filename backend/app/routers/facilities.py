@@ -78,23 +78,241 @@ CATEGORY_SLUG_MAP = {
 }
 
 KOLKATA_PRESET_LANDMARKS = [
+
+    # ==========================================
+    # CENTRAL KOLKATA
+    # ==========================================
+    {"label": "Esplanade", "address": "Esplanade, Dharmatala, Kolkata, West Bengal", "latitude": 22.5649, "longitude": 88.3512},
     {"label": "Park Street", "address": "Park Street, Kolkata, West Bengal", "latitude": 22.5511, "longitude": 88.3524},
-    {"label": "Esplanade", "address": "Esplanade, Kolkata, West Bengal", "latitude": 22.5642, "longitude": 88.3427},
-    {"label": "Howrah Station", "address": "Howrah Station Area, Howrah, West Bengal", "latitude": 22.5855, "longitude": 88.3426},
-    {"label": "Sealdah Station", "address": "Sealdah, Kolkata, West Bengal", "latitude": 22.5674, "longitude": 88.3712},
+    {"label": "New Market", "address": "New Market, Lindsay Street, Kolkata, West Bengal", "latitude": 22.5603, "longitude": 88.3531},
+    {"label": "B.B.D. Bagh (Dalhousie)", "address": "B.B.D. Bagh, Kolkata, West Bengal", "latitude": 22.5714, "longitude": 88.3484},
+    {"label": "Maidan", "address": "Maidan, Kolkata, West Bengal", "latitude": 22.5528, "longitude": 88.3435},
+    {"label": "Victoria Memorial", "address": "Victoria Memorial, Queens Way, Kolkata, West Bengal", "latitude": 22.5448, "longitude": 88.3426},
+    {"label": "Chandni Chowk", "address": "Chandni Chowk, Kolkata, West Bengal", "latitude": 22.5668, "longitude": 88.3535},
+    {"label": "Bowbazar", "address": "Bowbazar, Central Avenue, Kolkata, West Bengal", "latitude": 22.5698, "longitude": 88.3592},
+    {"label": "Burrabazar", "address": "Burrabazar, Kolkata, West Bengal", "latitude": 22.5786, "longitude": 88.3526},
     {"label": "College Street", "address": "College Street, Kolkata, West Bengal", "latitude": 22.5744, "longitude": 88.3629},
-    {"label": "Gariahat", "address": "Gariahat, Kolkata, West Bengal", "latitude": 22.5186, "longitude": 88.3653},
-    {"label": "Shyambazar", "address": "Shyambazar, Kolkata, West Bengal", "latitude": 22.6044, "longitude": 88.3705},
-    {"label": "Salt Lake Sector V", "address": "Sector V, Salt Lake, Kolkata, West Bengal", "latitude": 22.5726, "longitude": 88.4339},
-    {"label": "Bidhannagar / Salt Lake", "address": "Bidhannagar, Kolkata, West Bengal", "latitude": 22.5867, "longitude": 88.4178},
-    {"label": "New Market", "address": "New Market, Kolkata, West Bengal", "latitude": 22.5601, "longitude": 88.3527},
-    {"label": "Victoria Memorial", "address": "Victoria Memorial, Kolkata, West Bengal", "latitude": 22.5448, "longitude": 88.3426},
+    {"label": "Taltala", "address": "Taltala, Kolkata, West Bengal", "latitude": 22.5595, "longitude": 88.3600},
+    {"label": "Moulali", "address": "Moulali, Kolkata, West Bengal", "latitude": 22.5600, "longitude": 88.3670},
+    {"label": "Sealdah Station", "address": "Sealdah, Rajabazar, Kolkata, West Bengal", "latitude": 22.5680, "longitude": 88.3711},
+    {"label": "Entally", "address": "Entally, Kolkata, West Bengal", "latitude": 22.5567, "longitude": 88.3728},
+    {"label": "Ripon Street", "address": "Ripon Street, Kolkata, West Bengal", "latitude": 22.5510, "longitude": 88.3570},
+    {"label": "Mullick Bazar", "address": "Mullick Bazar, Park Street Area, Kolkata, West Bengal", "latitude": 22.5491, "longitude": 88.3638},
+    {"label": "Park Circus", "address": "Park Circus, Kolkata, West Bengal", "latitude": 22.5433, "longitude": 88.3679},
+    {"label": "Camac Street", "address": "Camac Street, Elgin, Kolkata, West Bengal", "latitude": 22.5469, "longitude": 88.3536},
+    {"label": "Shakespeare Sarani (Theatre Road)", "address": "Shakespeare Sarani, Kolkata, West Bengal", "latitude": 22.5442, "longitude": 88.3551},
+    {"label": "Elgin Road", "address": "Elgin Road, Kolkata, West Bengal", "latitude": 22.5410, "longitude": 88.3530},
+    {"label": "Minto Park", "address": "Minto Park, AJC Bose Road, Kolkata, West Bengal", "latitude": 22.5415, "longitude": 88.3515},
+    {"label": "AJC Bose Road", "address": "AJC Bose Road, Kolkata, West Bengal", "latitude": 22.5460, "longitude": 88.3650},
+    {"label": "Hastings", "address": "Hastings, Kolkata, West Bengal", "latitude": 22.5484, "longitude": 88.3292},
+
+    # ==========================================
+    # NORTH KOLKATA
+    # ==========================================
+    {"label": "Shyambazar", "address": "Shyambazar 5-Point Crossing, Kolkata, West Bengal", "latitude": 22.6015, "longitude": 88.3732},
+    {"label": "Hatibagan", "address": "Hatibagan, Bidhan Sarani, Kolkata, West Bengal", "latitude": 22.5947, "longitude": 88.3694},
+    {"label": "Bagbazar", "address": "Bagbazar, North Kolkata, West Bengal", "latitude": 22.6046, "longitude": 88.3662},
+    {"label": "Sovabazar", "address": "Sovabazar, North Kolkata, West Bengal", "latitude": 22.5965, "longitude": 88.3653},
+    {"label": "Ahiritola", "address": "Ahiritola, North Kolkata, West Bengal", "latitude": 22.5970, "longitude": 88.3580},
+    {"label": "Jorasanko", "address": "Jorasanko, North Kolkata, West Bengal", "latitude": 22.5850, "longitude": 88.3587},
+    {"label": "Girish Park", "address": "Girish Park, Chittaranjan Avenue, Kolkata, West Bengal", "latitude": 22.5866, "longitude": 88.3631},
+    {"label": "Maniktala", "address": "Maniktala, Kolkata, West Bengal", "latitude": 22.5863, "longitude": 88.3765},
+    {"label": "Ultadanga", "address": "Ultadanga, Kolkata, West Bengal", "latitude": 22.5936, "longitude": 88.3879},
+    {"label": "Chitpur (Kolkata Station)", "address": "Kolkata Railway Station, Chitpur, Kolkata, West Bengal", "latitude": 22.6012, "longitude": 88.3818},
+    {"label": "Belgachia", "address": "Belgachia, Kolkata, West Bengal", "latitude": 22.6064, "longitude": 88.3855},
+    {"label": "Paikpara", "address": "Paikpara, Kolkata, West Bengal", "latitude": 22.6138, "longitude": 88.3792},
+    {"label": "Cossipore", "address": "Cossipore, North Kolkata, West Bengal", "latitude": 22.6203, "longitude": 88.3725},
+    {"label": "Sinthee", "address": "Sinthee More, B.T. Road, Kolkata, West Bengal", "latitude": 22.6288, "longitude": 88.3779},
+
+    # ==========================================
+    # EAST KOLKATA
+    # ==========================================
+    {"label": "Phoolbagan", "address": "Phoolbagan, Kolkata, West Bengal", "latitude": 22.5721, "longitude": 88.3917},
+    {"label": "Kankurgachi", "address": "Kankurgachi, Kolkata, West Bengal", "latitude": 22.5784, "longitude": 88.3894},
+    {"label": "Beleghata", "address": "Beleghata, Kolkata, West Bengal", "latitude": 22.5638, "longitude": 88.3935},
+    {"label": "Tangra", "address": "Tangra, East Kolkata, West Bengal", "latitude": 22.5539, "longitude": 88.3891},
+    {"label": "Topsia", "address": "Topsia, E.M. Bypass, Kolkata, West Bengal", "latitude": 22.5398, "longitude": 88.3854},
+    {"label": "Tiljala", "address": "Tiljala, Kolkata, West Bengal", "latitude": 22.5325, "longitude": 88.3815},
+    {"label": "Chingrighata", "address": "Chingrighata, E.M. Bypass, Kolkata, West Bengal", "latitude": 22.5570, "longitude": 88.4020},
+    {"label": "Science City", "address": "Science City, E.M. Bypass, Kolkata, West Bengal", "latitude": 22.5392, "longitude": 88.3958},
+    {"label": "EM Bypass", "address": "Eastern Metropolitan Bypass, Kolkata, West Bengal", "latitude": 22.5330, "longitude": 88.4010},
+    {"label": "Chowbaga", "address": "Chowbaga, East Kolkata, West Bengal", "latitude": 22.5350, "longitude": 88.4170},
+    {"label": "Ruby / Anandapur", "address": "Ruby General Hospital Crossing, E.M. Bypass, Kolkata, West Bengal", "latitude": 22.5133, "longitude": 88.4017},
+
+    # ==========================================
+    # SOUTH & SOUTH-EAST KOLKATA
+    # ==========================================
+    {"label": "Bhowanipore", "address": "Bhowanipore, Kolkata, West Bengal", "latitude": 22.5326, "longitude": 88.3456},
+    {"label": "Hazra", "address": "Hazra More, Kalighat, Kolkata, West Bengal", "latitude": 22.5238, "longitude": 88.3469},
     {"label": "Kalighat", "address": "Kalighat, Kolkata, West Bengal", "latitude": 22.5195, "longitude": 88.3444},
-    {"label": "Jadavpur", "address": "Jadavpur, Kolkata, West Bengal", "latitude": 22.4988, "longitude": 88.3714},
-    {"label": "Ballygunge", "address": "Ballygunge, Kolkata, West Bengal", "latitude": 22.5280, "longitude": 88.3650},
-    {"label": "Behala Chowrasta", "address": "Behala Chowrasta, Kolkata, West Bengal", "latitude": 22.4947, "longitude": 88.3129},
-    {"label": "New Town / Rajarhat", "address": "New Town, Kolkata, West Bengal", "latitude": 22.5867, "longitude": 88.4754},
-    {"label": "Dum Dum", "address": "Dum Dum, Kolkata, West Bengal", "latitude": 22.6433, "longitude": 88.3967},
+    {"label": "Ballygunge", "address": "Ballygunge, Kolkata, West Bengal", "latitude": 22.5288, "longitude": 88.3650},
+    {"label": "Gariahat", "address": "Gariahat Crossing, Kolkata, West Bengal", "latitude": 22.5176, "longitude": 88.3655},
+    {"label": "Rashbehari Avenue", "address": "Rashbehari Avenue, Kolkata, West Bengal", "latitude": 22.5180, "longitude": 88.3500},
+    {"label": "Deshapriya Park", "address": "Deshapriya Park, Kolkata, West Bengal", "latitude": 22.5160, "longitude": 88.3520},
+    {"label": "Hindustan Park", "address": "Hindustan Park, Gariahat, Kolkata, West Bengal", "latitude": 22.5150, "longitude": 88.3620},
+    {"label": "Golpark", "address": "Golpark, Gariahat Road, Kolkata, West Bengal", "latitude": 22.5122, "longitude": 88.3664},
+    {"label": "Southern Avenue", "address": "Southern Avenue, Kolkata, West Bengal", "latitude": 22.5125, "longitude": 88.3570},
+    {"label": "Rabindra Sarobar", "address": "Rabindra Sarobar, Southern Avenue, Kolkata, West Bengal", "latitude": 22.5060, "longitude": 88.3480},
+    {"label": "Lake Gardens", "address": "Lake Gardens, Kolkata, West Bengal", "latitude": 22.5056, "longitude": 88.3526},
+    {"label": "Dhakuria", "address": "Dhakuria, Kolkata, West Bengal", "latitude": 22.5074, "longitude": 88.3668},
+    {"label": "Jodhpur Park", "address": "Jodhpur Park, Kolkata, West Bengal", "latitude": 22.5042, "longitude": 88.3642},
+    {"label": "Alipore", "address": "Alipore, Kolkata, West Bengal", "latitude": 22.5300, "longitude": 88.3324},
+    {"label": "Chetla", "address": "Chetla, Kolkata, West Bengal", "latitude": 22.5165, "longitude": 88.3348},
+    {"label": "New Alipore", "address": "New Alipore, Kolkata, West Bengal", "latitude": 22.5096, "longitude": 88.3325},
+    {"label": "Tollygunge", "address": "Tollygunge, Kolkata, West Bengal", "latitude": 22.4953, "longitude": 88.3455},
+    {"label": "Golf Green", "address": "Golf Green, Jadavpur, Kolkata, West Bengal", "latitude": 22.4945, "longitude": 88.3585},
+    {"label": "Jadavpur", "address": "Jadavpur 8B, Kolkata, West Bengal", "latitude": 22.4988, "longitude": 88.3714},
+    {"label": "Bijoygarh", "address": "Bijoygarh, Jadavpur, Kolkata, West Bengal", "latitude": 22.4900, "longitude": 88.3650},
+    {"label": "Kasba", "address": "Kasba, Kolkata, West Bengal", "latitude": 22.5182, "longitude": 88.3845},
+    {"label": "Garfa", "address": "Garfa, Kolkata, West Bengal", "latitude": 22.5015, "longitude": 88.3852},
+    {"label": "Santoshpur", "address": "Santoshpur, Kolkata, West Bengal", "latitude": 22.4910, "longitude": 88.3830},
+    {"label": "Mukundapur", "address": "Mukundapur, E.M. Bypass, Kolkata, West Bengal", "latitude": 22.4912, "longitude": 88.4038},
+    {"label": "Baghajatin", "address": "Baghajatin, Kolkata, West Bengal", "latitude": 22.4828, "longitude": 88.3752},
+    {"label": "Naktala", "address": "Naktala, Kolkata, West Bengal", "latitude": 22.4785, "longitude": 88.3665},
+    {"label": "Netaji Nagar", "address": "Netaji Nagar, Kolkata, West Bengal", "latitude": 22.4770, "longitude": 88.3570},
+    {"label": "Bansdroni", "address": "Bansdroni, Kolkata, West Bengal", "latitude": 22.4735, "longitude": 88.3578},
+    {"label": "Kudghat", "address": "Kudghat, Tollygunge, Kolkata, West Bengal", "latitude": 22.4832, "longitude": 88.3492},
+    {"label": "Regent Park", "address": "Regent Park, Tollygunge, Kolkata, West Bengal", "latitude": 22.4848, "longitude": 88.3554},
+    {"label": "Garia", "address": "Garia More, Kolkata, West Bengal", "latitude": 22.4660, "longitude": 88.3928},
+    {"label": "Baishnabghata", "address": "Baishnabghata, Garia, Kolkata, West Bengal", "latitude": 22.4760, "longitude": 88.3830},
+    {"label": "Patuli", "address": "Baishnabghata Patuli Township, Kolkata, West Bengal", "latitude": 22.4738, "longitude": 88.3905},
+    {"label": "New Garia (Kavi Subhash)", "address": "New Garia, Kolkata, West Bengal", "latitude": 22.4718, "longitude": 88.4024},
+
+    # ==========================================
+    # SOUTH-WEST KOLKATA (PORT, BEHALA & JOKA)
+    # ==========================================
+    {"label": "Kidderpore", "address": "Kidderpore, Kolkata, West Bengal", "latitude": 22.5368, "longitude": 88.3218},
+    {"label": "Khidirpur Dock", "address": "Khidirpur Dock, Kolkata, West Bengal", "latitude": 22.5420, "longitude": 88.3070},
+    {"label": "Mominpur", "address": "Mominpur, Kolkata, West Bengal", "latitude": 22.5284, "longitude": 88.3245},
+    {"label": "Garden Reach", "address": "Garden Reach, Kolkata, West Bengal", "latitude": 22.5446, "longitude": 88.2942},
+    {"label": "Metiabruz", "address": "Metiabruz, Kolkata, West Bengal", "latitude": 22.5372, "longitude": 88.2825},
+    {"label": "Majerhat", "address": "Majerhat, Alipore, Kolkata, West Bengal", "latitude": 22.5112, "longitude": 88.3236},
+    {"label": "Taratala", "address": "Taratala, Kolkata, West Bengal", "latitude": 22.5092, "longitude": 88.3168},
+    {"label": "Parnasree Pally", "address": "Parnasree Pally, Behala, Kolkata, West Bengal", "latitude": 22.5024, "longitude": 88.3038},
+    {"label": "Behala Bazar", "address": "Behala Bazar, Diamond Harbour Road, Kolkata, West Bengal", "latitude": 22.5003, "longitude": 88.3176},
+    {"label": "Behala Chowrasta", "address": "Behala Chowrasta, Diamond Harbour Road, Kolkata, West Bengal", "latitude": 22.4947, "longitude": 88.3129},
+    {"label": "Sakherbazar", "address": "Sakherbazar, Barisha, Behala, Kolkata, West Bengal", "latitude": 22.4860, "longitude": 88.3050},
+    {"label": "Sarsuna", "address": "Sarsuna, Behala, Kolkata, West Bengal", "latitude": 22.4778, "longitude": 88.2954},
+    {"label": "Haridevpur", "address": "Haridevpur, Kolkata, West Bengal", "latitude": 22.4770, "longitude": 88.3300},
+    {"label": "Thakurpukur", "address": "Thakurpukur Bazar, Diamond Harbour Road, Kolkata, West Bengal", "latitude": 22.4632, "longitude": 88.3075},
+    {"label": "Joka", "address": "Joka, Diamond Harbour Road, Kolkata, West Bengal", "latitude": 22.4485, "longitude": 88.3032},
+    {"label": "Pailan", "address": "Pailan, Diamond Harbour Road, South 24 Parganas, West Bengal", "latitude": 22.4370, "longitude": 88.3090},
+
+    # ==========================================
+    # BIDHANNAGAR / SALT LAKE & VIP ROAD
+    # ==========================================
+    {"label": "Bidhannagar / Salt Lake", "address": "Bidhannagar (Salt Lake City), Kolkata, West Bengal", "latitude": 22.5840, "longitude": 88.4153},
+    {"label": "Salt Lake Sector I", "address": "Sector I, Salt Lake, Bidhannagar, West Bengal", "latitude": 22.5900, "longitude": 88.4070},
+    {"label": "Salt Lake Sector II", "address": "Sector II, Salt Lake, Bidhannagar, West Bengal", "latitude": 22.5850, "longitude": 88.4140},
+    {"label": "Salt Lake Sector III", "address": "Sector III, Salt Lake, Bidhannagar, West Bengal", "latitude": 22.5760, "longitude": 88.4140},
+    {"label": "Salt Lake Sector IV", "address": "Sector IV, Salt Lake, Bidhannagar, West Bengal", "latitude": 22.5720, "longitude": 88.4190},
+    {"label": "Salt Lake Sector V", "address": "Sector V, Bidhannagar, Kolkata, West Bengal", "latitude": 22.5726, "longitude": 88.4339},
+    {"label": "City Centre Salt Lake", "address": "City Centre, Sector I, Salt Lake, Bidhannagar, West Bengal", "latitude": 22.5880, "longitude": 88.4080},
+    {"label": "Karunamoyee (Salt Lake)", "address": "Karunamoyee, Sector II, Salt Lake, Kolkata, West Bengal", "latitude": 22.5835, "longitude": 88.4239},
+    {"label": "Bidhannagar Stadium", "address": "Vivekananda Yuba Bharati Krirangan, Salt Lake, West Bengal", "latitude": 22.5690, "longitude": 88.4090},
+    {"label": "Duttabad", "address": "Duttabad, Bidhannagar, West Bengal", "latitude": 22.5680, "longitude": 88.4160},
+    {"label": "Lake Town", "address": "Lake Town, VIP Road, Kolkata, West Bengal", "latitude": 22.6025, "longitude": 88.4036},
+    {"label": "Bangur Avenue", "address": "Bangur Avenue, Kolkata, West Bengal", "latitude": 22.6078, "longitude": 88.4092},
+    {"label": "Kestopur", "address": "Kestopur, VIP Road, Kolkata, West Bengal", "latitude": 22.5960, "longitude": 88.4285},
+    {"label": "Krishnapur", "address": "Krishnapur, Kolkata, West Bengal", "latitude": 22.6080, "longitude": 88.4320},
+    {"label": "Baguiati", "address": "Baguiati, VIP Road, Kolkata, West Bengal", "latitude": 22.6126, "longitude": 88.4308},
+    {"label": "Kaikhali", "address": "Kaikhali, VIP Road, Kolkata, West Bengal", "latitude": 22.6310, "longitude": 88.4280},
+
+    # ==========================================
+    # NEW TOWN / RAJARHAT
+    # ==========================================
+    {"label": "New Town (Action Area I)", "address": "Action Area I, New Town, Kolkata, West Bengal", "latitude": 22.5867, "longitude": 88.4754},
+    {"label": "New Town (Action Area II)", "address": "Action Area II, New Town, Kolkata, West Bengal", "latitude": 22.6020, "longitude": 88.4660},
+    {"label": "Eco Park", "address": "Eco Park, Major Arterial Road, New Town, West Bengal", "latitude": 22.6100, "longitude": 88.4690},
+    {"label": "New Town (Action Area III)", "address": "Action Area III, New Town, Kolkata, West Bengal", "latitude": 22.5742, "longitude": 88.5048},
+    {"label": "New Town (Action Area IV)", "address": "Action Area IV, New Town, West Bengal", "latitude": 22.5520, "longitude": 88.4950},
+    {"label": "Teghoria / Chinar Park", "address": "Chinar Park, Rajarhat Road, Kolkata, West Bengal", "latitude": 22.6238, "longitude": 88.4488},
+    {"label": "Hatiara", "address": "Hatiara, Rajarhat, North 24 Parganas, West Bengal", "latitude": 22.6140, "longitude": 88.4550},
+    {"label": "Rajarhat Gopalpur", "address": "Rajarhat Gopalpur, North 24 Parganas, West Bengal", "latitude": 22.6300, "longitude": 88.4350},
+    {"label": "Rajarhat Chowmatha", "address": "Rajarhat Chowmatha, North 24 Parganas, West Bengal", "latitude": 22.6184, "longitude": 88.5162},
+
+    # ==========================================
+    # NORTHERN OUTSKIRTS (NORTH 24 PARGANAS)
+    # ==========================================
+    {"label": "Dum Dum", "address": "Dum Dum Junction, Kolkata, West Bengal", "latitude": 22.6247, "longitude": 88.4033},
+    {"label": "Nagerbazar", "address": "Nagerbazar, Dum Dum, Kolkata, West Bengal", "latitude": 22.6215, "longitude": 88.4148},
+    {"label": "Dum Dum Cantonment", "address": "Dum Dum Cantonment, North 24 Parganas, West Bengal", "latitude": 22.6440, "longitude": 88.4140},
+    {"label": "Kolkata Airport (CCU)", "address": "Netaji Subhas Chandra Bose International Airport, Dum Dum, Kolkata, West Bengal", "latitude": 22.6547, "longitude": 88.4467},
+    {"label": "Birati", "address": "Birati, North Dumdum, North 24 Parganas, West Bengal", "latitude": 22.6625, "longitude": 88.4268},
+    {"label": "New Barrackpore", "address": "New Barrackpore, North 24 Parganas, West Bengal", "latitude": 22.6778, "longitude": 88.4362},
+    {"label": "Madhyamgram", "address": "Madhyamgram Chowmatha, North 24 Parganas, West Bengal", "latitude": 22.6925, "longitude": 88.4524},
+    {"label": "Barasat", "address": "Barasat, North 24 Parganas, West Bengal", "latitude": 22.7200, "longitude": 88.4800},
+    {"label": "Baranagar / Dunlop", "address": "Dunlop Crossing, Baranagar, North 24 Parganas, West Bengal", "latitude": 22.6535, "longitude": 88.3788},
+    {"label": "Dakshineswar", "address": "Dakshineswar, North 24 Parganas, West Bengal", "latitude": 22.6552, "longitude": 88.3578},
+    {"label": "Belgharia", "address": "Belgharia, Kamarhati, North 24 Parganas, West Bengal", "latitude": 22.6654, "longitude": 88.3845},
+    {"label": "Kamarhati", "address": "Kamarhati, B.T. Road, North 24 Parganas, West Bengal", "latitude": 22.6765, "longitude": 88.3676},
+    {"label": "Agarpara", "address": "Agarpara, Panihati, North 24 Parganas, West Bengal", "latitude": 22.6852, "longitude": 88.3818},
+    {"label": "Panihati", "address": "Panihati, North 24 Parganas, West Bengal", "latitude": 22.6940, "longitude": 88.3740},
+    {"label": "Sodepur", "address": "Sodepur, Panihati, North 24 Parganas, West Bengal", "latitude": 22.6982, "longitude": 88.3895},
+    {"label": "Khardaha", "address": "Khardaha, North 24 Parganas, West Bengal", "latitude": 22.7225, "longitude": 88.3782},
+    {"label": "Titagarh", "address": "Titagarh, North 24 Parganas, West Bengal", "latitude": 22.7396, "longitude": 88.3745},
+    {"label": "Barrackpore", "address": "Barrackpore, North 24 Parganas, West Bengal", "latitude": 22.7642, "longitude": 88.3698},
+    {"label": "North Barrackpore", "address": "North Barrackpore, North 24 Parganas, West Bengal", "latitude": 22.7890, "longitude": 88.3670},
+    {"label": "Ichapore", "address": "Ichapore, North Barrackpur, North 24 Parganas, West Bengal", "latitude": 22.8042, "longitude": 88.3712},
+    {"label": "Shyamnagar", "address": "Shyamnagar, North 24 Parganas, West Bengal", "latitude": 22.8332, "longitude": 88.3815},
+    {"label": "Bhatpara", "address": "Bhatpara, North 24 Parganas, West Bengal", "latitude": 22.8665, "longitude": 88.4012},
+    {"label": "Naihati", "address": "Naihati, North 24 Parganas, West Bengal", "latitude": 22.8895, "longitude": 88.4220},
+    {"label": "Kanchrapara", "address": "Kanchrapara, North 24 Parganas, West Bengal", "latitude": 22.9448, "longitude": 88.4335},
+
+    # ==========================================
+    # SOUTHERN OUTSKIRTS (SOUTH 24 PARGANAS)
+    # ==========================================
+    {"label": "Kamalgazi", "address": "Kamalgazi, Narendrapur, South 24 Parganas, West Bengal", "latitude": 22.4518, "longitude": 88.4012},
+    {"label": "Narendrapur", "address": "Narendrapur, South 24 Parganas, West Bengal", "latitude": 22.4385, "longitude": 88.4025},
+    {"label": "Rajpur", "address": "Rajpur, Rajpur Sonarpur, South 24 Parganas, West Bengal", "latitude": 22.4350, "longitude": 88.4150},
+    {"label": "Sonarpur", "address": "Sonarpur, Rajpur Sonarpur, South 24 Parganas, West Bengal", "latitude": 22.4215, "longitude": 88.4235},
+    {"label": "Subhashgram", "address": "Subhashgram, South 24 Parganas, West Bengal", "latitude": 22.4045, "longitude": 88.4310},
+    {"label": "Baruipur", "address": "Baruipur, South 24 Parganas, West Bengal", "latitude": 22.3625, "longitude": 88.4355},
+    {"label": "Maheshtala", "address": "Maheshtala, South 24 Parganas, West Bengal", "latitude": 22.5025, "longitude": 88.2485},
+    {"label": "Batanagar", "address": "Batanagar, Maheshtala, South 24 Parganas, West Bengal", "latitude": 22.4982, "longitude": 88.2185},
+    {"label": "Budge Budge", "address": "Budge Budge, South 24 Parganas, West Bengal", "latitude": 22.4736, "longitude": 88.1739},
+    {"label": "Amtala", "address": "Amtala, Diamond Harbour Road, South 24 Parganas, West Bengal", "latitude": 22.3712, "longitude": 88.2738},
+
+    # ==========================================
+    # HOWRAH
+    # ==========================================
+    {"label": "Howrah Station", "address": "Howrah Station Complex, Howrah, West Bengal", "latitude": 22.5829, "longitude": 88.3428},
+    {"label": "Howrah Maidan", "address": "Howrah Maidan, Howrah, West Bengal", "latitude": 22.5835, "longitude": 88.3282},
+    {"label": "Shibpur", "address": "Shibpur, Howrah, West Bengal", "latitude": 22.5678, "longitude": 88.3185},
+    {"label": "Botanical Garden", "address": "Acharya Jagadish Chandra Bose Indian Botanic Garden, Shibpur, Howrah, West Bengal", "latitude": 22.5570, "longitude": 88.2860},
+    {"label": "Shalimar", "address": "Shalimar Railway Station, Howrah, West Bengal", "latitude": 22.5568, "longitude": 88.3162},
+    {"label": "Ramrajatala", "address": "Ramrajatala, Howrah, West Bengal", "latitude": 22.5780, "longitude": 88.3090},
+    {"label": "Santragachi", "address": "Santragachi, Howrah, West Bengal", "latitude": 22.5832, "longitude": 88.2835},
+    {"label": "Baksara", "address": "Baksara, Howrah, West Bengal", "latitude": 22.5880, "longitude": 88.3030},
+    {"label": "Dasnagar", "address": "Dasnagar, Howrah, West Bengal", "latitude": 22.6020, "longitude": 88.3120},
+    {"label": "Salkia", "address": "Salkia, Howrah, West Bengal", "latitude": 22.6012, "longitude": 88.3442},
+    {"label": "Liluah", "address": "Liluah, Howrah, West Bengal", "latitude": 22.6218, "longitude": 88.3415},
+    {"label": "Belur (Belur Math)", "address": "Belur, Howrah, West Bengal", "latitude": 22.6325, "longitude": 88.3562},
+    {"label": "Bally Jagachha", "address": "Bally Jagachha, Howrah, West Bengal", "latitude": 22.6270, "longitude": 88.3350},
+    {"label": "Bally", "address": "Bally, Howrah, West Bengal", "latitude": 22.6485, "longitude": 88.3412},
+    {"label": "Bankra", "address": "Bankra, Howrah, West Bengal", "latitude": 22.5990, "longitude": 88.2820},
+    {"label": "Andul", "address": "Andul, Howrah, West Bengal", "latitude": 22.5785, "longitude": 88.2345},
+    {"label": "Domjur", "address": "Domjur, Howrah, West Bengal", "latitude": 22.6352, "longitude": 88.2195},
+    {"label": "Uluberia", "address": "Uluberia, Howrah, West Bengal", "latitude": 22.4692, "longitude": 88.1065},
+
+    # ==========================================
+    # HOOGHLY METROPOLITAN EXTENSIONS
+    # ==========================================
+    {"label": "Uttarpara", "address": "Uttarpara Kotrung, Hooghly, West Bengal", "latitude": 22.6655, "longitude": 88.3472},
+    {"label": "Dankuni", "address": "Dankuni, Hooghly, West Bengal", "latitude": 22.6810, "longitude": 88.2971},
+    {"label": "Konnagar", "address": "Konnagar, Hooghly, West Bengal", "latitude": 22.7015, "longitude": 88.3468},
+    {"label": "Rishra", "address": "Rishra, Hooghly, West Bengal", "latitude": 22.7235, "longitude": 88.3492},
+    {"label": "Serampore", "address": "Serampore, Hooghly, West Bengal", "latitude": 22.7525, "longitude": 88.3422},
+    {"label": "Baidyabati", "address": "Baidyabati, Hooghly, West Bengal", "latitude": 22.7895, "longitude": 88.3278},
+    {"label": "Bhadreswar", "address": "Bhadreswar, Hooghly, West Bengal", "latitude": 22.8315, "longitude": 88.3452},
+    {"label": "Chandannagar", "address": "Chandannagar, Hooghly, West Bengal", "latitude": 22.8670, "longitude": 88.3675},
+    {"label": "Chinsurah (Hooghly)", "address": "Hugli-Chuchura, Hooghly, West Bengal", "latitude": 22.8985, "longitude": 88.3935},
+    {"label": "Bandel", "address": "Bandel, Hooghly, West Bengal", "latitude": 22.9285, "longitude": 88.3782},
+
+    # ==========================================
+    # NORTHERN EDGE (NADIA)
+    # ==========================================
+    {"label": "Kalyani", "address": "Kalyani, Nadia, West Bengal", "latitude": 22.9751, "longitude": 88.4345},
 ]
 
 
