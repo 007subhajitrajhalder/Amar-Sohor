@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3307
--- Generation Time: Dec 01, 2026 at 03:38 PM
+-- Generation Time: Dec 06, 2026 at 06:42 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -675,7 +675,7 @@ INSERT INTO `facilities` (`facility_id`, `facility_name`, `category_id`, `latitu
 (67, 'Bansdroni Community Dustbin', 1, 22.4715800, 88.3671900, 'Bansdroni, Kolkata, West Bengal', 111, 'OPEN', '2026-10-14 06:30:00', '/uploads/facilities/1-061.jpg', NULL, NULL),
 (68, 'Narendrapur Public Toilet', 2, 22.4417900, 88.3933800, 'Narendrapur, Kolkata, West Bengal', 121, 'OPEN', '2026-10-14 06:30:00', '/uploads/facilities/2-062.jpg', NULL, NULL),
 (69, 'my facility', 1, 22.5760000, 88.3690000, 'nabapally thakurpukur', 999, 'OPEN', '2026-10-26 13:43:14', '/uploads/facilities/1/d643ebd5945f44a2aa42f081b4c15bab.jpg', NULL, NULL),
-(70, 'a dustbin is required', 1, 22.4682000, 88.3286000, 'kolkata', 999, 'OPEN', '2026-10-27 18:17:12', 'http://localhost:8000/uploads/recommendations/c8212faf6bd64525a961e56e029e5fa8.jpg', 'done', 8);
+(70, 'New Dustbin', 1, 22.4682000, 88.3286000, 'kolkata', 999, 'OPEN', '2026-10-27 18:17:12', '/uploads/facilities/1/e36909f75d8c4d85b94e41f9bae2c237.jpg', 'done', 8);
 
 -- --------------------------------------------------------
 
